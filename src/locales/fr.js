@@ -11,6 +11,19 @@ const fr = Object.freeze({
     'app.slogan': 'Ta vie. Ta structure. Tes règles.',
     'app.description': 'Organise, automatise et crée une vie à ton image.',
 
+
+    /* ACCESSIBILITY */
+
+    'accessibility.skip': 'Aller au contenu principal',
+    'accessibility.menu': 'Menu de navigation',
+    'accessibility.openMenu': 'Ouvrir le menu',
+    'accessibility.closeMenu': 'Fermer le menu',
+    'accessibility.toggleMenu': 'Afficher ou masquer le menu',
+    'accessibility.toggleTheme': 'Changer le thème',
+    'accessibility.language': 'Choisir la langue',
+    'accessibility.profile': 'Accéder à mon profil',
+
+
     /* COMMON */
 
     'common.save': 'Enregistrer',
@@ -54,7 +67,15 @@ const fr = Object.freeze({
     'common.selectAll': 'Tout sélectionner',
     'common.comingSoon': 'Bientôt disponible',
 
-    /* NAVIGATION */
+
+    /* PUBLIC NAVIGATION */
+
+    'navigation.features': 'Fonctionnalités',
+    'navigation.pillars': 'Les cinq piliers',
+    'navigation.about': 'À propos',
+
+
+    /* PRIVATE NAVIGATION */
 
     'nav.home': 'Accueil',
     'nav.dashboard': 'Tableau de bord',
@@ -78,6 +99,7 @@ const fr = Object.freeze({
     'nav.notifications': 'Notifications',
     'nav.logout': 'Déconnexion',
     'nav.workspace': 'Mon espace personnel',
+
 
     /* ROUTE TITLES */
 
@@ -105,6 +127,7 @@ const fr = Object.freeze({
     'profile': 'Mon profil',
     'settings': 'Paramètres',
 
+
     /* PUBLIC LANDING PAGE */
 
     'landing.title': 'Ta vie. Ta structure. Tes règles.',
@@ -118,7 +141,36 @@ const fr = Object.freeze({
     'landing.ctaDescription': 'Personnalise ton espace et simplifie ton quotidien.',
     'landing.footer': 'Tous droits réservés.',
 
+
+    /* HERO */
+
+    'hero.badge': 'Ton espace de vie numérique',
+    'hero.title': 'Ta vie. Ta structure. Tes règles.',
+    'hero.description': 'Organise ton quotidien, automatise tes routines et crée tes propres outils dans un espace entièrement personnalisable.',
+    'hero.start': 'Commencer gratuitement',
+    'hero.discover': 'Découvrir Structura Life',
+    'hero.note': 'Un espace personnel conçu pour évoluer avec toi.',
+
+
+    /* APPLICATION PREVIEW */
+
+    'preview.label': 'Aperçu de ton espace',
+    'preview.title': 'Mon tableau de bord',
+    'preview.today': "Aujourd’hui",
+    'preview.morning': 'Routine du matin',
+    'preview.tasks': 'Tâches quotidiennes',
+    'preview.projects': 'Suivi des projets',
+    'preview.calendar': 'Calendrier',
+    'preview.goals': 'Objectifs',
+    'preview.finances': 'Finances',
+    'preview.notes': 'Notes',
+
+
     /* FIVE PILLARS */
+
+    'pillars.label': 'Les fondations de Structura Life',
+    'pillars.title': 'Cinq piliers. Un seul espace.',
+    'pillars.description': 'Organise, automatise, crée, publie et imprime selon tes propres besoins.',
 
     'pillars.organize.title': 'Organiser',
     'pillars.organize.description': 'Centralise tes tâches, ton calendrier, tes projets et tes finances.',
@@ -134,6 +186,58 @@ const fr = Object.freeze({
 
     'pillars.print.title': 'Imprimer',
     'pillars.print.description': 'Transforme tes créations numériques en documents prêts à imprimer.',
+
+
+    /* PUBLIC FEATURES */
+
+    'features.label': 'Fonctionnalités',
+    'features.title': 'Tout ce dont tu as besoin, au même endroit.',
+
+    'features.tasks.title': 'Gestion des tâches',
+    'features.tasks.description': 'Organise tes tâches, définis tes priorités et suis ta progression.',
+
+    'features.routines.title': 'Routines intelligentes',
+    'features.routines.description': 'Configure tes routines et automatise les tâches qui se répètent.',
+
+    'features.calendar.title': 'Calendrier personnalisé',
+    'features.calendar.description': 'Planifie tes journées, tes événements et tes échéances.',
+
+    'features.finances.title': 'Gestion des finances',
+    'features.finances.description': 'Suis tes revenus, tes dépenses, tes budgets et ton épargne.',
+
+    'features.projects.title': 'Gestion des projets',
+    'features.projects.description': 'Transforme tes idées en projets structurés et suis leur progression.',
+
+    'features.inventory.title': 'Inventaires personnalisés',
+    'features.inventory.description': 'Répertorie tes biens, tes ressources et tes stocks.',
+
+    'features.editor.title': 'Éditeur de pages',
+    'features.editor.description': 'Crée tes propres pages avec des blocs personnalisables.',
+
+    'features.books.title': 'Livres et agendas',
+    'features.books.description': 'Conçois tes livres numériques, tes agendas et tes documents à imprimer.',
+
+
+    /* ABOUT */
+
+    'about.label': 'Notre vision',
+    'about.title': 'Une organisation qui te ressemble.',
+    'about.description': 'Structura Life est conçu pour te permettre de construire ton propre système d’organisation, sans devoir adapter ta vie à une structure imposée.',
+
+
+    /* CALL TO ACTION */
+
+    'cta.title': 'Construis ton propre espace.',
+    'cta.description': 'Commence à organiser ta vie selon tes besoins, tes objectifs et tes règles.',
+    'cta.start': 'Créer mon compte gratuitement',
+
+
+    /* FOOTER */
+
+    'footer.slogan': 'Ta vie. Ta structure. Tes règles.',
+    'footer.development': 'Structura Life est actuellement en développement.',
+    'footer.rights': 'Tous droits réservés.',
+
 
     /* AUTHENTICATION */
 
@@ -166,6 +270,7 @@ const fr = Object.freeze({
     'auth.resetSent': 'Si un compte correspond à cette adresse, un lien de récupération pourra être envoyé.',
     'auth.registrationSuccess': 'Inscription reçue. Vérifie ta boîte courriel.',
 
+
     /* AUTHENTICATION ERRORS */
 
     'errors.INVALID_EMAIL': 'Adresse courriel invalide.',
@@ -179,6 +284,7 @@ const fr = Object.freeze({
     'errors.rateLimit': 'Trop de tentatives. Réessaie plus tard.',
     'errors.unknown': 'Une erreur inattendue est survenue.',
 
+
     /* DASHBOARD */
 
     'dashboard.title': 'Tableau de bord',
@@ -191,6 +297,21 @@ const fr = Object.freeze({
     'dashboard.dailyProgress': 'Progression quotidienne',
     'dashboard.recentActivity': 'Activité récente',
     'dashboard.personalWorkspace': 'Mon espace personnel',
+    'dashboard.workspaceDescription': "Ton espace personnel d’organisation.",
+    'dashboard.noActivity': 'Aucune activité récente pour le moment.',
+
+
+    /* WORKSPACES */
+
+    'workspace.personal': 'Personnel',
+    'workspace.family': 'Familial',
+    'workspace.professional': 'Professionnel',
+    'workspace.shared': 'Partagé',
+    'workspace.owner': 'Propriétaire',
+    'workspace.admin': 'Administrateur',
+    'workspace.editor': 'Éditeur',
+    'workspace.viewer': 'Lecteur',
+
 
     /* TASKS */
 
@@ -210,6 +331,7 @@ const fr = Object.freeze({
     'tasks.markIncomplete': 'Marquer comme non terminée',
     'tasks.noTasks': 'Aucune tâche pour le moment.',
 
+
     /* PRIORITIES */
 
     'priority.none': 'Aucune',
@@ -217,6 +339,7 @@ const fr = Object.freeze({
     'priority.medium': 'Moyenne',
     'priority.high': 'Élevée',
     'priority.urgent': 'Urgente',
+
 
     /* CALENDAR */
 
@@ -233,6 +356,7 @@ const fr = Object.freeze({
     'calendar.endDate': 'Date de fin',
     'calendar.startTime': 'Heure de début',
     'calendar.endTime': 'Heure de fin',
+
 
     /* ROUTINES AND AUTOMATIONS */
 
@@ -251,6 +375,7 @@ const fr = Object.freeze({
     'automations.action': 'Action',
     'automations.conditions': 'Conditions',
     'automations.exceptions': 'Exceptions',
+
 
     /* RECURRENCE */
 
@@ -271,6 +396,7 @@ const fr = Object.freeze({
     'recurrence.editSeries': 'Modifier toute la série',
     'recurrence.editFuture': 'Modifier cette occurrence et les suivantes',
 
+
     /* PROJECTS */
 
     'projects.title': 'Mes projets',
@@ -280,6 +406,7 @@ const fr = Object.freeze({
     'projects.completed': 'Terminé',
     'projects.paused': 'En pause',
     'projects.archived': 'Archivé',
+
 
     /* FINANCES */
 
@@ -297,6 +424,7 @@ const fr = Object.freeze({
     'finances.category': 'Catégorie',
     'finances.currency': 'Devise',
 
+
     /* INVENTORIES */
 
     'inventories.title': 'Mes inventaires',
@@ -306,6 +434,7 @@ const fr = Object.freeze({
     'inventories.location': 'Emplacement',
     'inventories.stock': 'Stock disponible',
     'inventories.lowStock': 'Stock faible',
+
 
     /* CREATION */
 
@@ -328,6 +457,7 @@ const fr = Object.freeze({
     'templates.new': 'Nouveau modèle',
     'templates.use': 'Utiliser ce modèle',
 
+
     /* EDITOR BLOCKS */
 
     'blocks.text': 'Texte',
@@ -344,6 +474,7 @@ const fr = Object.freeze({
     'blocks.chart': 'Graphique',
     'blocks.spacer': 'Espace vide',
 
+
     /* MARKETPLACE */
 
     'marketplace.title': 'Marketplace',
@@ -354,12 +485,14 @@ const fr = Object.freeze({
     'marketplace.price': 'Prix',
     'marketplace.publish': 'Publier une création',
 
+
     /* PUBLICATIONS */
 
     'publications.title': 'Mes publications',
     'publications.draft': 'Brouillon',
     'publications.published': 'Publié',
     'publications.unpublished': 'Non publié',
+
 
     /* PRINT */
 
@@ -373,6 +506,7 @@ const fr = Object.freeze({
     'print.exportPDF': 'Exporter en PDF',
     'print.print': 'Imprimer',
 
+
     /* PROFILE */
 
     'profile.title': 'Mon profil',
@@ -382,6 +516,7 @@ const fr = Object.freeze({
     'profile.bio': 'Biographie',
     'profile.avatar': 'Photo de profil',
     'profile.edit': 'Modifier mon profil',
+
 
     /* SETTINGS */
 
@@ -404,16 +539,19 @@ const fr = Object.freeze({
     'settings.changePassword': 'Modifier le mot de passe',
     'settings.deleteAccount': 'Supprimer mon compte',
 
+
     /* THEMES */
 
     'theme.light': 'Clair',
     'theme.dark': 'Sombre',
     'theme.system': 'Automatique',
 
+
     /* LANGUAGES */
 
     'language.fr': 'Français',
     'language.en': 'English',
+
 
     /* DAYS */
 
@@ -424,6 +562,7 @@ const fr = Object.freeze({
     'days.thursday': 'Jeudi',
     'days.friday': 'Vendredi',
     'days.saturday': 'Samedi',
+
 
     /* MONTHS */
 
