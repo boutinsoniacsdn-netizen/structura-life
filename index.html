@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="system">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Structura Life — Plateforme universelle de planification, d'organisation, d'automatisation et de création."
+    >
+
+    <meta name="theme-color" content="#10B981">
+
+    <meta name="application-name" content="Structura Life">
+
+    <title>Structura Life — Ta vie. Ta structure. Tes règles.</title>
+
+    <!-- =========================================
+         STYLES
+    ========================================== -->
+
+    <link rel="stylesheet" href="./src/styles/variables.css">
+    <link rel="stylesheet" href="./src/styles/reset.css">
+    <link rel="stylesheet" href="./src/styles/global.css">
+    <link rel="stylesheet" href="./src/styles/components.css">
+    <link rel="stylesheet" href="./src/styles/landing.css">
+    <link rel="stylesheet" href="./src/styles/dashboard.css">
+    <link rel="stylesheet" href="./src/styles/responsive.css">
+
+</head>
+
+<body>
+
+    <!-- =========================================
+         ACCESSIBILITY
+    ========================================== -->
+
+    <a href="#main-content" class="skip-link" data-i18n="accessibility.skip">
+        Aller au contenu principal
+    </a>
+
+    <!-- =========================================
+         PUBLIC HEADER
+    ========================================== -->
+
+    <header id="public-header" class="public-header">
+
+        <div class="container header-container">
+
+            <a href="./" class="brand" aria-label="Structura Life">
+
+                <span class="brand-symbol" aria-hidden="true">
+                    S
+                </span>
+
+                <span class="brand-name">
+                    Structura<span class="brand-accent">Life</span>
+                </span>
+
+            </a>
+
+            <nav class="public-navigation" aria-label="Navigation principale">
+
+                <a href="#features" data-i18n="navigation.features">
+                    Fonctionnalités
+                </a>
+
+                <a href="#pillars" data-i18n="navigation.pillars">
+                    Nos piliers
+                </a>
+
+                <a href="#about" data-i18n="navigation.about">
+                    À propos
+                </a>
+
+            </nav>
+
+            <div class="header-actions">
+
+                <select id="language-selector" aria-label="Langue">
+
+                    <option value="fr">FR</option>
+                    <option value="en">EN</option>
+
+                </select>
+
+                <button
+                    id="theme-toggle"
+                    class="button button-icon"
+                    type="button"
+                    aria-label="Changer le thème"
+                >
+                    ◐
+                </button>
+
+                <button
+                    class="button button-secondary"
+                    type="button"
+                    data-action="login"
+                    data-i18n="auth.login"
+                    disabled
+                >
+                    Connexion
+                </button>
+
+                <button
+                    class="button button-primary"
+                    type="button"
+                    data-action="register"
+                    data-i18n="auth.register"
+                    disabled
+                >
+                    Inscription
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- =========================================
+         PUBLIC APPLICATION
+    ========================================== -->
+
+    <main id="main-content">
+
+        <div id="public-app">
+
+            <!-- HERO -->
+
+            <section id="hero" class="hero-section">
+
+                <div class="container hero-container">
+
+                    <div class="hero-content">
+
+                        <span class="hero-badge" data-i18n="hero.badge">
+                            Une nouvelle façon d'organiser ta vie
+                        </span>
+
+                        <h1 data-i18n="hero.title">
+                            Ta vie.<br>
+                            Ta structure.<br>
+                            Tes règles.
+                        </h1>
+
+                        <p class="hero-description" data-i18n="hero.description">
+                            Organise ton quotidien, automatise tes routines,
+                            développe tes projets et crée ton propre univers.
+                            Tout au même endroit.
+                        </p>
+
+                        <div class="hero-actions">
+
+                            <button
+                                class="button button-primary button-large"
+                                type="button"
+                                data-action="register"
+                                data-i18n="hero.start"
+                                disabled
+                            >
+                                Créer mon espace
+                            </button>
+
+                            <a
+                                href="#features"
+                                class="button button-secondary button-large"
+                                data-i18n="hero.discover"
+                            >
+                                Découvrir Structura Life
+                            </a>
+
+                        </div>
+
+                        <p class="hero-note" data-i18n="hero.note">
+                            Ton espace personnel. Ton rythme. Tes possibilités.
+                        </p>
+
+                    </div>
+
+                    <!-- APPLICATION PREVIEW -->
+
+                    <div class="hero-preview">
+
+                        <div class="preview-window">
+
+                            <div class="preview-header">
+
+                                <span class="preview-dot"></span>
+                                <span class="preview-dot"></span>
+                                <span class="preview-dot"></span>
+
+                                <span>Structura Life</span>
+
+                            </div>
+
+                            <div class="preview-body">
+
+                                <span class="preview-label" data-i18n="preview.label">
+                                    Aperçu conceptuel
+                                </span>
+
+                                <h2 data-i18n="preview.title">
+                                    Mon espace personnel
+                                </h2>
+
+                                <div class="preview-card">
+
+                                    <h3 data-i18n="preview.today">
+                                        Aujourd'hui
+                                    </h3>
+
+                                    <div class="preview-task">
+                                        <span aria-hidden="true">☑</span>
+                                        <span data-i18n="preview.morning">
+                                            Routine du matin
+                                        </span>
+                                    </div>
+
+                                    <div class="preview-task">
+                                        <span aria-hidden="true">☐</span>
+                                        <span data-i18n="preview.tasks">
+                                            Mes tâches quotidiennes
+                                        </span>
+                                    </div>
+
+                                    <div class="preview-task">
+                                        <span aria-hidden="true">☐</span>
+                                        <span data-i18n="preview.projects">
+                                            Avancer mes projets
+                                        </span>
+                                    </div>
+
+                                </div>
+
+                                <div class="preview-grid">
+
+                                    <div class="preview-card">
+                                        <span aria-hidden="true">▦</span>
+                                        <h3 data-i18n="preview.calendar">
+                                            Calendrier
+                                        </h3>
+                                    </div>
+
+                                    <div class="preview-card">
+                                        <span aria-hidden="true">◎</span>
+                                        <h3 data-i18n="preview.goals">
+                                            Objectifs
+                                        </h3>
+                                    </div>
+
+                                    <div class="preview-card">
+                                        <span aria-hidden="true">$</span>
+                                        <h3 data-i18n="preview.finances">
+                                            Finances
+                                        </h3>
+                                    </div>
+
+                                    <div class="preview-card">
+                                        <span aria-hidden="true">▤</span>
+                                        <h3 data-i18n="preview.notes">
+                                            Notes
+                                        </h3>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- FIVE PILLARS -->
+
+            <section id="pillars" class="section pillars-section">
+
+                <div class="container">
+
+                    <div class="section-heading">
+
+                        <span class="section-label" data-i18n="pillars.label">
+                            Notre vision
+                        </span>
+
+                        <h2 data-i18n="pillars.title">
+                            Cinq piliers. Un seul univers.
+                        </h2>
+
+                        <p data-i18n="pillars.description">
+                            Une plateforme conçue pour évoluer avec toi.
+                        </p>
+
+                    </div>
+
+                    <div class="pillars-grid">
+
+                        <article class="pillar-card" data-module="organize">
+
+                            <span class="pillar-icon" aria-hidden="true">▦</span>
+
+                            <h3 data-i18n="pillars.organize.title">
+                                Organiser
+                            </h3>
+
+                            <p data-i18n="pillars.organize.description">
+                                Centralise tes tâches, calendriers, finances,
+                                inventaires et projets.
+                            </p>
+
+                        </article>
+
+                        <article class="pillar-card" data-module="automate">
+
+                            <span class="pillar-icon" aria-hidden="true">↻</span>
+
+                            <h3 data-i18n="pillars.automate.title">
+                                Automatiser
+                            </h3>
+
+                            <p data-i18n="pillars.automate.description">
+                                Configure tes routines une seule fois et laisse
+                                ton organisation quotidienne se générer.
+                            </p>
+
+                        </article>
+
+                        <article class="pillar-card" data-module="create">
+
+                            <span class="pillar-icon" aria-hidden="true">✎</span>
+
+                            <h3 data-i18n="pillars.create.title">
+                                Créer
+                            </h3>
+
+                            <p data-i18n="pillars.create.description">
+                                Imagine tes propres pages, modèles, journaux
+                                et livres numériques personnalisés.
+                            </p>
+
+                        </article>
+
+                        <article class="pillar-card" data-module="publish">
+
+                            <span class="pillar-icon" aria-hidden="true">↗</span>
+
+                            <h3 data-i18n="pillars.publish.title">
+                                Publier
+                            </h3>
+
+                            <p data-i18n="pillars.publish.description">
+                                Partage tes créations et découvre celles
+                                d'autres créateurs.
+                            </p>
+
+                        </article>
+
+                        <article class="pillar-card" data-module="print">
+
+                            <span class="pillar-icon" aria-hidden="true">▤</span>
+
+                            <h3 data-i18n="pillars.print.title">
+                                Imprimer
+                            </h3>
+
+                            <p data-i18n="pillars.print.description">
+                                Transforme tes créations numériques en documents,
+                                agendas et livres prêts à imprimer.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- FEATURES -->
+
+            <section id="features" class="section features-section">
+
+                <div class="container">
+
+                    <div class="section-heading">
+
+                        <span class="section-label" data-i18n="features.label">
+                            Fonctionnalités prévues
+                        </span>
+
+                        <h2 data-i18n="features.title">
+                            Tout ce dont tu as besoin, au même endroit.
+                        </h2>
+
+                    </div>
+
+                    <div class="features-grid">
+
+                        <article class="feature-card">
+                            <h3 data-i18n="features.tasks.title">
+                                Gestion des tâches
+                            </h3>
+                            <p data-i18n="features.tasks.description">
+                                Crée, classe, planifie et complète tes tâches.
+                            </p>
+                        </article>
+
+                        <article class="feature-card">
+                            <h3 data-i18n="features.routines.title">
+                                Routines automatiques
+                            </h3>
+                            <p data-i18n="features.routines.description">
+                                Personnalise tes récurrences quotidiennes,
+                                hebdomadaires, mensuelles et annuelles.
+                            </p>
+                        </article>
+
+                        <article class="feature-card">
+                            <h3 data-i18n="features.calendar.title">
+                                Calendrier intelligent
+                            </h3>
+                            <p data-i18n="features.calendar.description">
+                                Visualise tes événements, échéances et routines.
+                            </p>
+                        </article>
+
+                        <article class="feature-card">
+                            <h3 data-i18n="features.finances.title">
+                                Gestion financière
+                            </h3>
+                            <p data-i18n="features.finances.description">
+                                Suis tes revenus, dépenses, budgets et objectifs.
+                            </p>
+                        </article>
+
+                        <article class="feature-card">
+                            <h3 data-i18n="features.projects.title">
+                                Gestion de projets
+                            </h3>
+                            <p data-i18n="features.projects.description">
+                                Transforme tes idées en projets structurés.
+                            </p>
+                        </article>
+
+                        <article class="feature-card">
+                            <h3 data-i18n="features.inventory.title">
+                                Inventaires personnalisés
+                            </h3>
+                            <p data-i18n="features.inventory.description">
+                                Organise tes biens, collections et ressources.
+                            </p>
+                        </article>
+
+                        <article class="feature-card">
+                            <h3 data-i18n="features.editor.title">
+                                Éditeur de pages
+                            </h3>
+                            <p data-i18n="features.editor.description">
+                                Construis tes propres espaces avec des blocs
+                                personnalisables.
+                            </p>
+                        </article>
+
+                        <article class="feature-card">
+                            <h3 data-i18n="features.books.title">
+                                Création de livres
+                            </h3>
+                            <p data-i18n="features.books.description">
+                                Crée des journaux, agendas et livres numériques
+                                ou imprimables.
+                            </p>
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ABOUT -->
+
+            <section id="about" class="section about-section">
+
+                <div class="container">
+
+                    <div class="section-heading">
+
+                        <span class="section-label" data-i18n="about.label">
+                            Notre philosophie
+                        </span>
+
+                        <h2 data-i18n="about.title">
+                            Ta vie ne devrait pas s'adapter à ton organisation.
+                        </h2>
+
+                        <p data-i18n="about.description">
+                            C'est ton organisation qui devrait s'adapter à ta vie.
+                            Structura Life est conçu pour te donner la liberté
+                            de construire un système qui te ressemble.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- FINAL CALL TO ACTION -->
+
+            <section class="section cta-section">
+
+                <div class="container">
+
+                    <h2 data-i18n="cta.title">
+                        Construis ton propre univers.
+                    </h2>
+
+                    <p data-i18n="cta.description">
+                        Une seule plateforme. Une multitude de possibilités.
+                    </p>
+
+                    <button
+                        class="button button-primary button-large"
+                        type="button"
+                        data-action="register"
+                        data-i18n="cta.start"
+                        disabled
+                    >
+                        Commencer
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- =====================================
+             PRIVATE APPLICATION
+        ====================================== -->
+
+        <div id="private-app" hidden>
+
+            <aside id="app-sidebar"></aside>
+
+            <div id="app-layout">
+
+                <header id="app-header"></header>
+
+                <section id="app-content"></section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- =========================================
+         PUBLIC FOOTER
+    ========================================== -->
+
+    <footer id="public-footer" class="public-footer">
+
+        <div class="container footer-container">
+
+            <div class="footer-brand">
+
+                <strong>Structura Life</strong>
+
+                <p data-i18n="footer.slogan">
+                    Ta vie. Ta structure. Tes règles.
+                </p>
+
+            </div>
+
+            <div class="footer-information">
+
+                <p data-i18n="footer.development">
+                    Plateforme en cours de développement.
+                </p>
+
+                <p>
+                    © <span id="current-year">2026</span> Structura Life.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- =========================================
+         DYNAMIC COMPONENTS
+    ========================================== -->
+
+    <div id="modal-root"></div>
+
+    <div id="notification-root" aria-live="polite"></div>
+
+    <div id="loading-root" hidden></div>
+
+    <noscript>
+        Structura Life nécessite JavaScript pour fonctionner.
+        Structura Life requires JavaScript to work.
+    </noscript>
+
+    <!-- =========================================
+         APPLICATION ENTRY POINT
+    ========================================== -->
+
+    <script type="module" src="./src/core/app.js"></script>
+
+</body>
+
+</html>
