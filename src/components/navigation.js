@@ -237,7 +237,7 @@ function createElement(
 function createNavigationItem(item) {
     const link = createElement(
         'a',
-        'sidebar-link'
+        'navigation-item'
     );
 
     link.href = `#${item.path}`;
@@ -246,7 +246,7 @@ function createNavigationItem(item) {
 
     const icon = createElement(
         'span',
-        'sidebar-link-icon',
+        'navigation-icon',
         item.icon
     );
 
@@ -257,7 +257,7 @@ function createNavigationItem(item) {
 
     const label = createElement(
         'span',
-        'sidebar-link-label',
+        'navigation-text',
         t(item.label)
     );
 
@@ -274,13 +274,13 @@ function createNavigationItem(item) {
 function createNavigationGroup(group) {
     const section = createElement(
         'section',
-        'sidebar-group'
+        'navigation-group'
     );
 
     if (group.title) {
         const title = createElement(
             'h2',
-            'sidebar-group-title',
+            'navigation-label',
             t(group.title)
         );
 
@@ -345,7 +345,7 @@ function createWorkspaceInformation() {
 
     const container = createElement(
         'div',
-        'sidebar-workspace'
+        'workspace-selector'
     );
 
     const icon = createElement(
@@ -379,7 +379,7 @@ function createWorkspaceInformation() {
 function createLogoutButton() {
     const button = createElement(
         'button',
-        'sidebar-link sidebar-logout'
+        'navigation-item sidebar-logout'
     );
 
     button.type = 'button';
@@ -387,7 +387,7 @@ function createLogoutButton() {
 
     const icon = createElement(
         'span',
-        'sidebar-link-icon',
+        'navigation-icon',
         '↪'
     );
 
@@ -398,7 +398,7 @@ function createLogoutButton() {
 
     const label = createElement(
         'span',
-        'sidebar-link-label',
+        'navigation-text',
         t('nav.logout')
     );
 
@@ -743,7 +743,7 @@ export function renderAppHeader() {
 
     const actions = createElement(
         'div',
-        'app-header-actions'
+        'app-header-right'
     );
 
     const themeButton = createElement(
