@@ -1,6 +1,6 @@
 /* =============================================
    STRUCTURA LIFE
-   024 - Navigation Component
+   024 - Navigation Componen
    ============================================= */
 
 import {
