@@ -178,7 +178,7 @@ function createDashboardHeader() {
 
     const date = createElement(
         'p',
-        'dashboard-current-date'
+        'dashboard-date'
     );
 
     date.id = 'dashboard-current-date';
@@ -266,16 +266,21 @@ function createWorkspaceCard() {
 function createOverviewCard(item) {
     const card = createElement(
         'a',
-        'card dashboard-stat-card'
+        'card stat-card'
     );
 
     card.href = `#${item.path}`;
 
     card.dataset.route = item.path;
 
+    const header = createElement(
+        'div',
+        'stat-header'
+    );
+
     const icon = createElement(
         'span',
-        'dashboard-stat-icon',
+        'stat-icon',
         item.icon
     );
 
@@ -286,28 +291,32 @@ function createOverviewCard(item) {
 
     const title = createElement(
         'h3',
-        'dashboard-stat-title'
+        'stat-label'
     );
 
     title.dataset.i18n = item.label;
 
+    header.append(
+        title,
+        icon
+    );
+
     const value = createElement(
         'strong',
-        'dashboard-stat-value',
+        'stat-value',
         '—'
     );
 
     const status = createElement(
         'span',
-        'dashboard-stat-status'
+        'stat-description'
     );
 
     status.dataset.i18n =
         'common.comingSoon';
 
     card.append(
-        icon,
-        title,
+        header,
         value,
         status
     );
@@ -336,7 +345,7 @@ function createOverviewSection() {
 
     const grid = createElement(
         'div',
-        'dashboard-stats-grid'
+        'stats-grid'
     );
 
     OVERVIEW_CARDS.forEach(item => {
@@ -361,7 +370,7 @@ function createOverviewSection() {
 function createQuickAction(item) {
     const button = createElement(
         'a',
-        'card dashboard-quick-action'
+        'card quick-action'
     );
 
     button.href = `#${item.path}`;
@@ -415,7 +424,7 @@ function createQuickActionsSection() {
 
     const grid = createElement(
         'div',
-        'dashboard-quick-actions-grid'
+        'quick-actions'
     );
 
     QUICK_ACTIONS.forEach(item => {
@@ -615,7 +624,7 @@ export function renderDashboardView({
 
     const dashboard = createElement(
         'div',
-        'dashboard-page'
+        'dashboard-page page-container'
     );
 
     dashboard.append(
@@ -642,6 +651,7 @@ export function renderDashboardView({
 
             if (
                 event.defaultPrevented ||
+                event.button !== 0 ||
                 event.ctrlKey ||
                 event.metaKey ||
                 event.shiftKey ||
