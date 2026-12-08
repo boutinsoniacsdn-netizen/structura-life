@@ -1,9 +1,15 @@
 /* =============================================
    STRUCTURA LIFE
    017 - Application Entry Point
+   031 - Complete Application Integration
    ============================================= */
 
 import { APP_CONFIG } from './config/supabase.js';
+
+
+/* =============================================
+   CORE IMPORTS
+   ============================================= */
 
 import {
     initializeSession,
@@ -33,6 +39,57 @@ import {
     toggleTheme
 } from './core/theme.js';
 
+import {
+    initializeUserContext
+} from './core/user-context.js';
+
+import {
+    initializeViewManager
+} from './core/view-manager.js';
+
+
+/* =============================================
+   COMPONENT IMPORTS
+   ============================================= */
+
+import {
+    initializeNavigation
+} from './components/navigation.js';
+
+
+/* =============================================
+   VIEW IMPORTS
+   ============================================= */
+
+import {
+    registerLandingView
+} from './views/landing.js';
+
+import {
+    registerLoginView
+} from './views/login.js';
+
+import {
+    registerRegisterView
+} from './views/register.js';
+
+import {
+    registerForgotPasswordView
+} from './views/forgot-password.js';
+
+import {
+    registerResetPasswordView
+} from './views/reset-password.js';
+
+import {
+    registerDashboardView
+} from './views/dashboard.js';
+
+
+/* =============================================
+   TRANSLATION IMPORTS
+   ============================================= */
+
 import fr from './locales/fr.js';
 import en from './locales/en.js';
 
@@ -43,6 +100,7 @@ import en from './locales/en.js';
 
 let initialized = false;
 let initializationPromise = null;
+let globalEventsRegistered = false;
 
 
 /* =============================================
@@ -56,7 +114,8 @@ export function getApplicationState() {
         initialized,
         language: getLanguage(),
         route: getCurrentRoute()?.path ?? null,
-        authenticated: getSessionState().authenticated
+        authenticated: getSessionState().authenticated,
+        recoveryMode: getSessionState().recoveryMode
     });
 }
 
@@ -70,6 +129,25 @@ function initializeTranslations() {
     registerTranslations('en', en);
 
     initializeI18n();
+}
+
+
+/* =============================================
+   REGISTER APPLICATION VIEWS
+   ============================================= */
+
+function registerApplicationViews() {
+    registerLandingView();
+
+    registerLoginView();
+
+    registerRegisterView();
+
+    registerForgotPasswordView();
+
+    registerResetPasswordView();
+
+    registerDashboardView();
 }
 
 
@@ -90,7 +168,10 @@ function updateDocumentTitle() {
    APPLICATION EVENTS
    ============================================= */
 
-function emitApplicationEvent(name, detail = {}) {
+function emitApplicationEvent(
+    name,
+    detail = {}
+) {
     document.dispatchEvent(
         new CustomEvent(
             `structura:${name}`,
@@ -104,7 +185,10 @@ function emitApplicationEvent(name, detail = {}) {
    ROUTE CHANGE HANDLER
    ============================================= */
 
-function handleRouteChange(route, previousRoute) {
+function handleRouteChange(
+    route,
+    previousRoute
+) {
     updateDocumentTitle();
 
     emitApplicationEvent('route-change', {
@@ -140,6 +224,10 @@ function handleLanguageChange(
 function handleGlobalChange(event) {
     const target = event.target;
 
+    if (!(target instanceof Element)) {
+        return;
+    }
+
     if (target.id === 'language-selector') {
         setLanguage(target.value);
     }
@@ -159,17 +247,27 @@ function handleGlobalClick(event) {
         return;
     }
 
+    if (
+        event.defaultPrevented ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey ||
+        event.button !== 0
+    ) {
+        return;
+    }
+
     const navigationElement =
         event.target.closest('[data-route]');
 
     if (navigationElement) {
         const route =
-            navigationElement.getAttribute(
-                'data-route'
-            );
+            navigationElement.dataset.route;
 
         if (route) {
             event.preventDefault();
+
             navigate(route);
         }
 
@@ -183,11 +281,16 @@ function handleGlobalClick(event) {
         return;
     }
 
+    if (actionElement.id === 'theme-toggle') {
+        return;
+    }
+
     const action =
-        actionElement.getAttribute('data-action');
+        actionElement.dataset.action;
 
     if (action === 'toggle-theme') {
         event.preventDefault();
+
         toggleTheme();
     }
 }
@@ -198,6 +301,10 @@ function handleGlobalClick(event) {
    ============================================= */
 
 function registerGlobalEvents() {
+    if (globalEventsRegistered) {
+        return;
+    }
+
     document.addEventListener(
         'change',
         handleGlobalChange
@@ -215,6 +322,8 @@ function registerGlobalEvents() {
     subscribeToRouter(
         handleRouteChange
     );
+
+    globalEventsRegistered = true;
 }
 
 
@@ -229,10 +338,16 @@ function setLoadingState(loading) {
     );
 
     const loader =
-        document.getElementById('app-loader');
+        document.getElementById('app-loader') ??
+        document.getElementById('loading-root');
 
     if (loader) {
         loader.hidden = !loading;
+
+        loader.setAttribute(
+            'aria-busy',
+            String(loading)
+        );
     }
 }
 
@@ -254,19 +369,56 @@ function handleInitializationError(error) {
 
     setLoadingState(false);
 
-    const errorContainer =
+    let errorContainer =
         document.getElementById('app-error');
 
-    if (errorContainer) {
-        errorContainer.hidden = false;
+    if (!errorContainer) {
+        errorContainer =
+            document.createElement('div');
 
-        errorContainer.textContent =
-            t('errors.unknown');
+        errorContainer.id = 'app-error';
+
+        errorContainer.className =
+            'application-error';
+
+        errorContainer.setAttribute(
+            'role',
+            'alert'
+        );
+
+        document.body.prepend(
+            errorContainer
+        );
     }
+
+    errorContainer.hidden = false;
+
+    errorContainer.textContent =
+        t('errors.unknown');
 
     emitApplicationEvent('error', {
         type: 'INITIALIZATION_ERROR'
     });
+}
+
+
+/* =============================================
+   AUTHENTICATION INITIALIZATION
+   ============================================= */
+
+async function restoreAuthentication() {
+    await initializeSession();
+
+    /*
+     * Allow deferred authentication events
+     * to update the session before routing.
+     */
+
+    await new Promise(resolve => {
+        setTimeout(resolve, 0);
+    });
+
+    return getSessionState();
 }
 
 
@@ -287,6 +439,11 @@ export function initializeApplication() {
 
     initializationPromise = (async () => {
         try {
+
+            /* =================================
+               01 - APPLICATION LOADING
+               ================================= */
+
             setLoadingState(true);
 
             document.documentElement.setAttribute(
@@ -294,33 +451,82 @@ export function initializeApplication() {
                 'initializing'
             );
 
-            // 1. Initialize visual preferences.
+
+            /* =================================
+               02 - VISUAL PREFERENCES
+               ================================= */
 
             initializeTheme();
 
-            // 2. Register and initialize translations.
+
+            /* =================================
+               03 - INTERNATIONALIZATION
+               ================================= */
 
             initializeTranslations();
 
-            // 3. Connect application events.
+
+            /* =================================
+               04 - REGISTER APPLICATION VIEWS
+               ================================= */
+
+            registerApplicationViews();
+
+
+            /* =================================
+               05 - RESTORE AUTHENTICATION
+               ================================= */
+
+            await restoreAuthentication();
+
+
+            /* =================================
+               06 - USER CONTEXT
+               ================================= */
+
+            await initializeUserContext();
+
+
+            /* =================================
+               07 - VIEW MANAGEMENT
+               ================================= */
+
+            initializeViewManager();
+
+
+            /* =================================
+               08 - GLOBAL APPLICATION EVENTS
+               ================================= */
 
             registerGlobalEvents();
 
-            // 4. Restore the authentication session.
 
-            await initializeSession();
+            /* =================================
+               09 - NAVIGATION COMPONENT
+               ================================= */
 
-            // 5. Initialize protected navigation.
+            initializeNavigation();
+
+
+            /* =================================
+               10 - PROTECTED ROUTING
+               ================================= */
 
             initializeRouter();
 
-            // 6. Translate the existing interface.
+
+            /* =================================
+               11 - FINAL TRANSLATIONS
+               ================================= */
 
             translatePage();
 
             updateDocumentTitle();
 
-            // 7. Mark application as ready.
+
+            /* =================================
+               12 - APPLICATION READY
+               ================================= */
 
             initialized = true;
 
@@ -333,7 +539,10 @@ export function initializeApplication() {
 
             const state = getApplicationState();
 
-            emitApplicationEvent('ready', state);
+            emitApplicationEvent(
+                'ready',
+                state
+            );
 
             console.info(
                 `[${APP_CONFIG.name}]`,
@@ -373,6 +582,7 @@ if (document.readyState === 'loading') {
         startApplication,
         { once: true }
     );
+
 } else {
     startApplication();
 }
