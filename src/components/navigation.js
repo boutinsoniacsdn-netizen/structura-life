@@ -474,9 +474,8 @@ export function renderSidebar() {
     );
 
     header.append(
-        createBrand(),
-        createWorkspaceInformation()
-    );
+    createBrand()
+);
 
     const navigation = createElement(
         'nav',
@@ -504,10 +503,11 @@ export function renderSidebar() {
     );
 
     sidebar.replaceChildren(
-        header,
-        navigation,
-        footer
-    );
+    header,
+    createWorkspaceInformation(),
+    navigation,
+    footer
+);
 
     updateActiveNavigation();
 }
@@ -564,10 +564,10 @@ export function setMobileMenuOpen(open) {
         mobileMenuOpen
     );
 
-    sidebar?.classList.toggle(
-        'is-open',
-        mobileMenuOpen
-    );
+    document.getElementById('private-app')?.classList.toggle(
+    'sidebar-open',
+    mobileMenuOpen
+);
 
     const button = document.getElementById(
         'mobile-menu-toggle'
