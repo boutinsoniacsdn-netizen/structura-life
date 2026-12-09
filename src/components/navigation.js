@@ -46,6 +46,22 @@ import {
 
 
 /* =============================================
+   BRANDING CONFIGURATION
+   ============================================= */
+
+const BRANDING = Object.freeze({
+
+    name: 'Structura Life',
+
+    icon: new URL(
+        '../../assets/branding/logo-icon.svg',
+        import.meta.url
+    ).href
+
+});
+
+
+/* =============================================
    NAVIGATION CONFIGURATION
    ============================================= */
 
@@ -189,6 +205,7 @@ const NAVIGATION_GROUPS = [
             }
         ]
     }
+
 ];
 
 
@@ -197,6 +214,7 @@ const NAVIGATION_GROUPS = [
    ============================================= */
 
 let initialized = false;
+
 let sidebar = null;
 let appHeader = null;
 
@@ -215,8 +233,8 @@ function createElement(
     className = '',
     content = ''
 ) {
-    const element =
-        document.createElement(tag);
+
+    const element = document.createElement(tag);
 
     if (className) {
         element.className = className;
@@ -227,6 +245,7 @@ function createElement(
     }
 
     return element;
+
 }
 
 
@@ -235,13 +254,13 @@ function createElement(
    ============================================= */
 
 function createNavigationItem(item) {
+
     const link = createElement(
         'a',
         'navigation-item'
     );
 
     link.href = `#${item.path}`;
-
     link.dataset.route = item.path;
 
     const icon = createElement(
@@ -250,10 +269,7 @@ function createNavigationItem(item) {
         item.icon
     );
 
-    icon.setAttribute(
-        'aria-hidden',
-        'true'
-    );
+    icon.setAttribute('aria-hidden', 'true');
 
     const label = createElement(
         'span',
@@ -264,6 +280,7 @@ function createNavigationItem(item) {
     link.append(icon, label);
 
     return link;
+
 }
 
 
@@ -272,12 +289,14 @@ function createNavigationItem(item) {
    ============================================= */
 
 function createNavigationGroup(group) {
+
     const section = createElement(
         'section',
         'navigation-group'
     );
 
     if (group.title) {
+
         const title = createElement(
             'h2',
             'navigation-label',
@@ -285,15 +304,19 @@ function createNavigationGroup(group) {
         );
 
         section.append(title);
+
     }
 
     group.items.forEach(item => {
+
         section.append(
             createNavigationItem(item)
         );
+
     });
 
     return section;
+
 }
 
 
@@ -302,6 +325,7 @@ function createNavigationGroup(group) {
    ============================================= */
 
 function createBrand() {
+
     const brand = createElement(
         'a',
         'sidebar-brand'
@@ -310,26 +334,64 @@ function createBrand() {
     brand.href = '#/dashboard';
     brand.dataset.route = '/dashboard';
 
-    const symbol = createElement(
-        'span',
-        'brand-symbol',
-        'S'
+    brand.setAttribute(
+        'aria-label',
+        BRANDING.name
     );
 
-    symbol.setAttribute(
+    /* Official Structura Life logo */
+
+    const logo = createElement(
+        'img',
+        'brand-logo sidebar-brand-logo'
+    );
+
+    logo.src = BRANDING.icon;
+
+    logo.alt = '';
+
+    logo.width = 40;
+    logo.height = 40;
+
+    logo.draggable = false;
+
+    logo.setAttribute(
         'aria-hidden',
         'true'
     );
 
+    /* Brand name */
+
     const name = createElement(
         'span',
-        'brand-name',
-        'Structura Life'
+        'brand-name'
     );
 
-    brand.append(symbol, name);
+    const structura = createElement(
+        'span',
+        'brand-wordmark',
+        'Structura'
+    );
+
+    const life = createElement(
+        'span',
+        'brand-accent',
+        'Life'
+    );
+
+    name.append(
+        structura,
+        document.createTextNode(' '),
+        life
+    );
+
+    brand.append(
+        logo,
+        name
+    );
 
     return brand;
+
 }
 
 
@@ -338,10 +400,10 @@ function createBrand() {
    ============================================= */
 
 function createWorkspaceInformation() {
+
     const context = getUserContext();
 
-    const workspace =
-        context.activeWorkspace;
+    const workspace = context.activeWorkspace;
 
     const container = createElement(
         'div',
@@ -354,10 +416,7 @@ function createWorkspaceInformation() {
         workspace?.icon ?? '🏠'
     );
 
-    icon.setAttribute(
-        'aria-hidden',
-        'true'
-    );
+    icon.setAttribute('aria-hidden', 'true');
 
     const name = createElement(
         'span',
@@ -369,6 +428,7 @@ function createWorkspaceInformation() {
     container.append(icon, name);
 
     return container;
+
 }
 
 
@@ -377,6 +437,7 @@ function createWorkspaceInformation() {
    ============================================= */
 
 function createLogoutButton() {
+
     const button = createElement(
         'button',
         'navigation-item sidebar-logout'
@@ -391,10 +452,7 @@ function createLogoutButton() {
         '↪'
     );
 
-    icon.setAttribute(
-        'aria-hidden',
-        'true'
-    );
+    icon.setAttribute('aria-hidden', 'true');
 
     const label = createElement(
         'span',
@@ -410,6 +468,7 @@ function createLogoutButton() {
     );
 
     return button;
+
 }
 
 
@@ -418,6 +477,7 @@ function createLogoutButton() {
    ============================================= */
 
 async function handleLogout() {
+
     if (signingOut) {
         return;
     }
@@ -427,11 +487,13 @@ async function handleLogout() {
     renderSidebar();
 
     try {
+
         await signOut();
 
         clearNotifications();
 
     } catch (error) {
+
         console.error(
             '[Structura Life] Logout failed:',
             error
@@ -442,10 +504,13 @@ async function handleLogout() {
         );
 
     } finally {
+
         signingOut = false;
 
         renderSidebar();
+
     }
+
 }
 
 
@@ -454,6 +519,7 @@ async function handleLogout() {
    ============================================= */
 
 export function renderSidebar() {
+
     if (!sidebar) {
         return;
     }
@@ -464,8 +530,11 @@ export function renderSidebar() {
         !session.authenticated ||
         session.recoveryMode
     ) {
+
         sidebar.replaceChildren();
+
         return;
+
     }
 
     const header = createElement(
@@ -474,8 +543,8 @@ export function renderSidebar() {
     );
 
     header.append(
-    createBrand()
-);
+        createBrand()
+    );
 
     const navigation = createElement(
         'nav',
@@ -488,9 +557,11 @@ export function renderSidebar() {
     );
 
     NAVIGATION_GROUPS.forEach(group => {
+
         navigation.append(
             createNavigationGroup(group)
         );
+
     });
 
     const footer = createElement(
@@ -503,13 +574,14 @@ export function renderSidebar() {
     );
 
     sidebar.replaceChildren(
-    header,
-    createWorkspaceInformation(),
-    navigation,
-    footer
-);
+        header,
+        createWorkspaceInformation(),
+        navigation,
+        footer
+    );
 
     updateActiveNavigation();
+
 }
 
 
@@ -518,12 +590,12 @@ export function renderSidebar() {
    ============================================= */
 
 export function updateActiveNavigation() {
+
     if (!sidebar) {
         return;
     }
 
-    const currentPath =
-        getCurrentRoute()?.path;
+    const currentPath = getCurrentRoute()?.path;
 
     sidebar.querySelectorAll(
         '[data-route]'
@@ -538,17 +610,22 @@ export function updateActiveNavigation() {
         );
 
         if (active) {
+
             element.setAttribute(
                 'aria-current',
                 'page'
             );
 
         } else {
+
             element.removeAttribute(
                 'aria-current'
             );
+
         }
+
     });
+
 }
 
 
@@ -557,6 +634,7 @@ export function updateActiveNavigation() {
    ============================================= */
 
 export function setMobileMenuOpen(open) {
+
     mobileMenuOpen = Boolean(open);
 
     document.documentElement.classList.toggle(
@@ -564,10 +642,12 @@ export function setMobileMenuOpen(open) {
         mobileMenuOpen
     );
 
-    document.getElementById('private-app')?.classList.toggle(
-    'sidebar-open',
-    mobileMenuOpen
-);
+    document.getElementById(
+        'private-app'
+    )?.classList.toggle(
+        'sidebar-open',
+        mobileMenuOpen
+    );
 
     const button = document.getElementById(
         'mobile-menu-toggle'
@@ -579,12 +659,16 @@ export function setMobileMenuOpen(open) {
     );
 
     return mobileMenuOpen;
+
 }
 
+
 export function toggleMobileMenu() {
+
     return setMobileMenuOpen(
         !mobileMenuOpen
     );
+
 }
 
 
@@ -593,6 +677,7 @@ export function toggleMobileMenu() {
    ============================================= */
 
 function createLanguageSelector() {
+
     const selector = createElement(
         'select',
         'header-language-selector'
@@ -608,6 +693,7 @@ function createLanguageSelector() {
     [
         ['fr', 'FR'],
         ['en', 'EN']
+
     ].forEach(([value, label]) => {
 
         const option = createElement(
@@ -619,6 +705,7 @@ function createLanguageSelector() {
         option.value = value;
 
         selector.append(option);
+
     });
 
     selector.value = getLanguage();
@@ -626,11 +713,14 @@ function createLanguageSelector() {
     selector.addEventListener(
         'change',
         event => {
+
             setLanguage(event.target.value);
+
         }
     );
 
     return selector;
+
 }
 
 
@@ -639,6 +729,7 @@ function createLanguageSelector() {
    ============================================= */
 
 function createProfileButton() {
+
     const context = getUserContext();
 
     const button = createElement(
@@ -671,6 +762,7 @@ function createProfileButton() {
     button.append(avatar, name);
 
     return button;
+
 }
 
 
@@ -679,6 +771,7 @@ function createProfileButton() {
    ============================================= */
 
 export function renderAppHeader() {
+
     if (!appHeader) {
         return;
     }
@@ -689,8 +782,11 @@ export function renderAppHeader() {
         !session.authenticated ||
         session.recoveryMode
     ) {
+
         appHeader.replaceChildren();
+
         return;
+
     }
 
     const route = getCurrentRoute();
@@ -738,8 +834,10 @@ export function renderAppHeader() {
             : t('nav.dashboard')
     );
 
-    left.append(menuButton, title);
-
+    left.append(
+        menuButton,
+        title
+    );
 
     const actions = createElement(
         'div',
@@ -774,6 +872,7 @@ export function renderAppHeader() {
         left,
         actions
     );
+
 }
 
 
@@ -782,6 +881,7 @@ export function renderAppHeader() {
    ============================================= */
 
 function handlePublicClick(event) {
+
     if (!(event.target instanceof Element)) {
         return;
     }
@@ -810,26 +910,33 @@ function handlePublicClick(event) {
     }
 
     if (button.id === 'theme-toggle') {
+
         event.preventDefault();
 
         toggleTheme();
 
         return;
+
     }
 
     const action = button.dataset.action;
 
     if (action === 'login') {
+
         event.preventDefault();
 
         navigate('/login');
+
     }
 
     if (action === 'register') {
+
         event.preventDefault();
 
         navigate('/register');
+
     }
+
 }
 
 
@@ -838,13 +945,17 @@ function handlePublicClick(event) {
    ============================================= */
 
 function enablePublicNavigation() {
+
     document.querySelectorAll(
         '#public-header [data-action="login"], ' +
         '#public-header [data-action="register"], ' +
         '#public-app [data-action="register"]'
     ).forEach(button => {
+
         button.disabled = false;
+
     });
+
 }
 
 
@@ -853,11 +964,13 @@ function enablePublicNavigation() {
    ============================================= */
 
 function handleRouteChange() {
+
     setMobileMenuOpen(false);
 
     updateActiveNavigation();
 
     renderAppHeader();
+
 }
 
 
@@ -866,9 +979,11 @@ function handleRouteChange() {
    ============================================= */
 
 function handleContextChange() {
+
     renderSidebar();
 
     renderAppHeader();
+
 }
 
 
@@ -877,6 +992,7 @@ function handleContextChange() {
    ============================================= */
 
 function handleSessionChange(state) {
+
     if (!state.initialized || state.loading) {
         return;
     }
@@ -885,6 +1001,7 @@ function handleSessionChange(state) {
         !state.authenticated ||
         state.recoveryMode
     ) {
+
         setMobileMenuOpen(false);
 
         sidebar?.replaceChildren();
@@ -894,11 +1011,13 @@ function handleSessionChange(state) {
         clearNotifications();
 
         return;
+
     }
 
     renderSidebar();
 
     renderAppHeader();
+
 }
 
 
@@ -907,9 +1026,11 @@ function handleSessionChange(state) {
    ============================================= */
 
 function handleLanguageChange() {
+
     renderSidebar();
 
     renderAppHeader();
+
 }
 
 
@@ -918,6 +1039,7 @@ function handleLanguageChange() {
    ============================================= */
 
 export function initializeNavigation() {
+
     if (initialized) {
         return;
     }
@@ -931,9 +1053,11 @@ export function initializeNavigation() {
     );
 
     if (!sidebar || !appHeader) {
+
         throw new Error(
             'MISSING_NAVIGATION_CONTAINERS'
         );
+
     }
 
     initialized = true;
@@ -946,15 +1070,21 @@ export function initializeNavigation() {
     enablePublicNavigation();
 
     subscriptions.push(
+
         subscribeToRouter(handleRouteChange),
+
         subscribeToSession(handleSessionChange),
+
         subscribeToUserContext(handleContextChange),
+
         subscribeToLanguage(handleLanguageChange)
+
     );
 
     renderSidebar();
 
     renderAppHeader();
+
 }
 
 
@@ -963,6 +1093,7 @@ export function initializeNavigation() {
    ============================================= */
 
 export function destroyNavigation() {
+
     subscriptions.splice(0).forEach(
         unsubscribe => unsubscribe()
     );
@@ -982,4 +1113,5 @@ export function destroyNavigation() {
     appHeader = null;
 
     initialized = false;
+
 }
