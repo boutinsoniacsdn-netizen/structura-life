@@ -53,6 +53,128 @@ main {
 
 
 /* =============================================
+   BRAND IDENTITY
+   ============================================= */
+
+.brand,
+.sidebar-brand {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    min-width: 0;
+
+    color: var(--color-text);
+
+    text-decoration: none;
+}
+
+.brand .brand-logo,
+.sidebar-brand .brand-logo {
+    display: block;
+
+    width: 40px;
+    height: 40px;
+
+    min-width: 40px;
+
+    flex-shrink: 0;
+
+    object-fit: contain;
+
+    padding: 4px;
+
+    background-color: #064E3B;
+
+    border-radius: 10px;
+
+    user-select: none;
+
+    transition:
+        transform var(--transition-fast),
+        background-color var(--transition-fast);
+}
+
+.brand:hover .brand-logo,
+.sidebar-brand:hover .brand-logo {
+    transform: scale(1.04);
+}
+
+.brand .brand-name,
+.sidebar-brand .brand-name {
+    display: inline-block;
+
+    min-width: 0;
+
+    color: var(--color-text);
+
+    font-family: var(--font-primary);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+
+    line-height: 1.2;
+
+    letter-spacing: -0.035em;
+
+    white-space: nowrap;
+}
+
+.brand-wordmark {
+    color: var(--color-text);
+}
+
+.brand .brand-accent,
+.sidebar-brand .brand-accent {
+    color: #10B981;
+}
+
+html[data-theme="light"] .brand .brand-accent,
+html[data-theme="light"] .sidebar-brand .brand-accent {
+    color: #047857;
+}
+
+html[data-theme="dark"] .brand .brand-accent,
+html[data-theme="dark"] .sidebar-brand .brand-accent {
+    color: #34D399;
+}
+
+.sidebar-brand .sidebar-brand-logo {
+    width: 40px;
+    height: 40px;
+
+    min-width: 40px;
+}
+
+.brand-full-logo {
+    display: block;
+
+    width: 100%;
+    max-width: 260px;
+
+    height: auto;
+
+    object-fit: contain;
+}
+
+@media (max-width: 480px) {
+
+    .brand .brand-logo {
+        width: 36px;
+        height: 36px;
+
+        min-width: 36px;
+    }
+
+    .brand .brand-name {
+        font-size: var(--font-size-base);
+    }
+
+}
+
+
+/* =============================================
    TYPOGRAPHY
    ============================================= */
 
@@ -521,8 +643,14 @@ noscript {
 
     body,
     a,
-    .skip-link {
+    .skip-link,
+    .brand-logo {
         transition: none;
+    }
+
+    .brand:hover .brand-logo,
+    .sidebar-brand:hover .brand-logo {
+        transform: none;
     }
 
 }
