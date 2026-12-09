@@ -33,6 +33,20 @@
     --neutral-900: #0F172A;
     --neutral-950: #020617;
 
+    /* PASTEL COLORS */
+
+    --pastel-blue-50: #F0F7FD;
+    --pastel-blue-100: #E3EFFA;
+    --pastel-blue-200: #D5E2ED;
+    --pastel-blue-300: #BDD3E6;
+
+    /* WARM NEUTRAL COLORS */
+
+    --warm-white: #FAFAF7;
+    --warm-beige-50: #F8F6F0;
+    --warm-beige-100: #F0ECE3;
+    --warm-beige-200: #E8E2D6;
+
     /* SEMANTIC COLORS */
 
     --color-success: #059669;
@@ -56,16 +70,17 @@
     --color-primary-hover: var(--brand-800);
     --color-on-primary: #FFFFFF;
 
-    --color-background: var(--neutral-50);
+    --color-background: var(--pastel-blue-100);
+
     --color-surface: var(--neutral-0);
-    --color-surface-secondary: var(--neutral-100);
-    --color-surface-hover: var(--neutral-200);
+    --color-surface-secondary: var(--warm-beige-50);
+    --color-surface-hover: var(--warm-beige-100);
 
     --color-text: var(--neutral-900);
     --color-text-secondary: var(--neutral-600);
     --color-text-muted: var(--neutral-500);
 
-    --color-border: var(--neutral-200);
+    --color-border: var(--pastel-blue-200);
     --color-border-strong: var(--neutral-400);
 
     --color-focus: var(--brand-600);
@@ -180,6 +195,7 @@
 
 }
 
+
 /* =============================================
    DARK THEME
    ============================================= */
@@ -225,6 +241,7 @@
         0 24px 64px rgba(0, 0, 0, 0.50);
 
 }
+
 
 /* =============================================
    AUTOMATIC SYSTEM THEME
@@ -275,6 +292,7 @@
     }
 
 }
+
 
 /* =============================================
    ACCESSIBILITY - REDUCED MOTION
