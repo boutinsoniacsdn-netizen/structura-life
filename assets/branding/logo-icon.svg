@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 128 128"
+     width="128"
+     height="128"
+     role="img"
+     aria-labelledby="logo-title">
+
+    <title id="logo-title">Structura Life</title>
+
+    <defs>
+
+        <!-- Emerald roof gradient -->
+
+        <linearGradient id="roof"
+                        x1="0%" y1="0%"
+                        x2="100%" y2="100%">
+
+            <stop offset="0%" stop-color="#A7F3D0"/>
+            <stop offset="45%" stop-color="#34D399"/>
+            <stop offset="100%" stop-color="#059669"/>
+
+        </linearGradient>
+
+        <!-- Five pillars gradient -->
+
+        <linearGradient id="pillars"
+                        x1="0%" y1="0%"
+                        x2="0%" y2="100%">
+
+            <stop offset="0%" stop-color="#6EE7B7"/>
+            <stop offset="50%" stop-color="#34D399"/>
+            <stop offset="100%" stop-color="#047857"/>
+
+        </linearGradient>
+
+        <!-- House structure gradient -->
+
+        <linearGradient id="structure"
+                        x1="0%" y1="0%"
+                        x2="0%" y2="100%">
+
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="100%" stop-color="#D1FAE5"/>
+
+        </linearGradient>
+
+        <!-- Foundation gradient -->
+
+        <linearGradient id="foundation"
+                        x1="0%" y1="0%"
+                        x2="100%" y2="0%">
+
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="55%" stop-color="#D1FAE5"/>
+            <stop offset="100%" stop-color="#34D399"/>
+
+        </linearGradient>
+
+    </defs>
+
+    <!-- Chimney -->
+
+    <rect x="91"
+          y="18"
+          width="14"
+          height="29"
+          rx="3"
+          fill="url(#structure)"/>
+
+    <!-- House structure -->
+
+    <path d="M 19 105
+             L 19 57
+             L 64 20
+             L 109 57
+             L 109 103"
+          fill="none"
+          stroke="url(#structure)"
+          stroke-width="7"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+
+    <!-- Emerald roof -->
+
+    <path d="M 8 62
+             L 64 12
+             L 120 62"
+          fill="none"
+          stroke="url(#roof)"
+          stroke-width="12"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+
+    <!-- Pillar 1 - Organize -->
+
+    <rect x="29"
+          y="76"
+          width="11"
+          height="25"
+          rx="5.5"
+          fill="url(#pillars)"/>
+
+    <!-- Pillar 2 - Automate -->
+
+    <rect x="43"
+          y="64"
+          width="11"
+          height="37"
+          rx="5.5"
+          fill="url(#pillars)"/>
+
+    <!-- Pillar 3 - Create -->
+
+    <rect x="57"
+          y="53"
+          width="14"
+          height="48"
+          rx="7"
+          fill="url(#pillars)"/>
+
+    <!-- Pillar 4 - Publish -->
+
+    <rect x="74"
+          y="64"
+          width="11"
+          height="37"
+          rx="5.5"
+          fill="url(#pillars)"/>
+
+    <!-- Pillar 5 - Print -->
+
+    <rect x="88"
+          y="76"
+          width="11"
+          height="25"
+          rx="5.5"
+          fill="url(#pillars)"/>
+
+    <!-- Curved foundation -->
+
+    <path d="M 4 122
+             Q 60 83 124 112
+             Q 66 96 4 122 Z"
+          fill="url(#foundation)"/>
+
+</svg>
