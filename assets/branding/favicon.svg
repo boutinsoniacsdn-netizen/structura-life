@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 128 128"
+     width="128"
+     height="128">
+
+    <title>Structura Life</title>
+
+    <defs>
+
+        <linearGradient id="background"
+                        x1="0%" y1="0%"
+                        x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#10B981"/>
+            <stop offset="50%" stop-color="#065F46"/>
+            <stop offset="100%" stop-color="#042F2E"/>
+        </linearGradient>
+
+        <linearGradient id="pillars"
+                        x1="0%" y1="0%"
+                        x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#6EE7B7"/>
+            <stop offset="50%" stop-color="#34D399"/>
+            <stop offset="100%" stop-color="#059669"/>
+        </linearGradient>
+
+    </defs>
+
+    <!-- Rounded background -->
+
+    <rect x="2"
+          y="2"
+          width="124"
+          height="124"
+          rx="28"
+          fill="url(#background)"/>
+
+    <!-- Chimney -->
+
+    <rect x="86"
+          y="30"
+          width="10"
+          height="24"
+          rx="2"
+          fill="#FFFFFF"/>
+
+    <!-- House roof -->
+
+    <path d="M 24 59 L 64 26 L 104 59"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="9"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+
+    <!-- House walls -->
+
+    <path d="M 29 58 L 29 94
+             M 99 58 L 99 94"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="5"
+          stroke-linecap="round"/>
+
+    <!-- Pillar 1 - Organize -->
+
+    <rect x="36"
+          y="72"
+          width="9"
+          height="21"
+          rx="4.5"
+          fill="url(#pillars)"/>
+
+    <!-- Pillar 2 - Automate -->
+
+    <rect x="48"
+          y="62"
+          width="9"
+          height="31"
+          rx="4.5"
+          fill="url(#pillars)"/>
+
+    <!-- Pillar 3 - Create -->
+
+    <rect x="60"
+          y="55"
+          width="9"
+          height="38"
+          rx="4.5"
+          fill="url(#pillars)"/>
+
+    <!-- Pillar 4 - Publish -->
+
+    <rect x="72"
+          y="62"
+          width="9"
+          height="31"
+          rx="4.5"
+          fill="url(#pillars)"/>
+
+    <!-- Pillar 5 - Print -->
+
+    <rect x="84"
+          y="72"
+          width="9"
+          height="21"
+          rx="4.5"
+          fill="url(#pillars)"/>
+
+    <!-- Curved foundation -->
+
+    <path d="M 18 109
+             Q 61 77 111 102
+             Q 66 91 18 109 Z"
+          fill="#FFFFFF"/>
+
+</svg>
