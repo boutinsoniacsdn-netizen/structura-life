@@ -879,3 +879,104 @@
         scroll-behavior: auto !important;
     }
 }
+/* =============================================
+   052.14.1 - Calendar Visual Refinements
+   ============================================= */
+
+.calendar-page {
+    padding-top: 12px;
+    scroll-margin-top: calc(
+        var(--app-header-height, 64px) + 16px
+    );
+}
+
+.calendar-page-header {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.calendar-period-title {
+    text-transform: none;
+}
+
+/* Alignement des colonnes horaires */
+
+.calendar-timeline-header,
+.calendar-all-day-row,
+.calendar-hourly-timeline {
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+}
+
+.calendar-hour-row {
+    box-sizing: border-box;
+}
+
+.calendar-hour-cell {
+    box-sizing: border-box;
+    height: var(--calendar-hour-height);
+}
+
+/* Lisibilité de la vue quotidienne */
+
+.calendar-day-view .calendar-hour-cell.is-today {
+    background-color: transparent;
+}
+
+.calendar-day-view .calendar-hour-cell:hover,
+.calendar-week-view .calendar-hour-cell:hover {
+    background-color: var(--calendar-selected);
+}
+
+/* Navigation et interactions */
+
+.calendar-day-number,
+.calendar-mini-day,
+.calendar-timeline-date-button {
+    transition:
+        background-color 150ms ease,
+        color 150ms ease;
+}
+
+.calendar-mini-day.is-empty {
+    pointer-events: none;
+}
+
+.calendar-mini-month-title {
+    text-transform: none;
+}
+
+.calendar-month-day.is-selected {
+    box-shadow: inset 0 0 0 2px var(--calendar-accent);
+}
+
+/* Préparation de l'affichage des événements */
+
+.calendar-day-events,
+.calendar-all-day-cell {
+    overflow-wrap: anywhere;
+}
+
+.calendar-main-content {
+    min-width: 0;
+    isolation: isolate;
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 768px) {
+    .calendar-page {
+        padding-top: 8px;
+    }
+
+    .calendar-period-title {
+        line-height: 1.4;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .calendar-page * {
+        transition: none !important;
+    }
+}
