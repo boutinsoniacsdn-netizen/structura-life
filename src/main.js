@@ -89,6 +89,10 @@ import {
    registerCalendarView 
 } from './views/calendar.js';
 
+import {
+    registerTasksView
+} from './views/tasks.js';
+
 
 /* =============================================
    TRANSLATION IMPORTS
@@ -154,6 +158,8 @@ function registerApplicationViews() {
     registerDashboardView();
 
     registerCalendarView();
+
+    registerTasksView();
 }
 
 
