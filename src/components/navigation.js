@@ -6,7 +6,8 @@
 import {
     navigate,
     getCurrentRoute,
-    subscribeToRouter
+    subscribeToRouter,
+    hasRoute
 } from '../core/router.js';
 
 import {
@@ -46,167 +47,210 @@ import {
 
 
 /* =============================================
-   BRANDING CONFIGURATION
+   BRANDING
    ============================================= */
 
 const BRANDING = Object.freeze({
-
     name: 'Structura Life',
 
     icon: new URL(
         '../../assets/branding/logo-icon.svg',
         import.meta.url
     ).href
-
 });
+
+
+/* =============================================
+   NAVIGATION CONFIGURATION HELPERS
+   ============================================= */
+
+function createItem(path, label, icon) {
+    return Object.freeze({
+        path,
+        label: `nav.${label}`,
+        icon
+    });
+}
+
+function createGroup(title, items) {
+    return Object.freeze({
+        title,
+        items: Object.freeze(items)
+    });
+}
 
 
 /* =============================================
    NAVIGATION CONFIGURATION
    ============================================= */
 
-const NAVIGATION_GROUPS = [
+const NAVIGATION_GROUPS = Object.freeze([
 
-    {
-        title: null,
+    /* MAIN NAVIGATION */
 
-        items: [
-            {
-                path: '/dashboard',
-                label: 'nav.dashboard',
-                icon: '⌂'
-            },
-            {
-                path: '/today',
-                label: 'nav.today',
-                icon: '☀'
-            }
-        ]
-    },
+    createGroup(null, [
+        createItem('/dashboard', 'dashboard', '⌂'),
+        createItem('/today', 'today', '☀'),
+        createItem('/calendar', 'calendar', '▦'),
+        createItem('/tasks', 'tasks', '☑'),
+        createItem('/projects', 'projects', '◎'),
+        createItem('/inventories', 'inventories', '▣')
+    ]),
 
-    {
-        title: 'pillars.organize.title',
 
-        items: [
-            {
-                path: '/calendar',
-                label: 'nav.calendar',
-                icon: '▦'
-            },
-            {
-                path: '/tasks',
-                label: 'nav.tasks',
-                icon: '☑'
-            },
-            {
-                path: '/projects',
-                label: 'nav.projects',
-                icon: '◎'
-            },
-            {
-                path: '/finances',
-                label: 'nav.finances',
-                icon: '$'
-            },
-            {
-                path: '/inventories',
-                label: 'nav.inventories',
-                icon: '▣'
-            }
-        ]
-    },
+    /* AUTOMATION */
 
-    {
-        title: 'pillars.automate.title',
+    createGroup('nav.groups.automate', [
+        createItem('/planner', 'planner', '🧠'),
+        createItem('/routines', 'routines', '↻'),
+        createItem('/automations', 'automations', '⚡'),
+        createItem('/habits', 'habits', '📊'),
+        createItem('/resources', 'resources', '⚙'),
+        createItem('/availability', 'availability', '🕒'),
+        createItem('/constraints', 'constraints', '🔒'),
+        createItem('/priorities', 'priorities', '⚑'),
+        createItem('/preferences', 'preferences', '☷'),
+        createItem('/suggestions', 'suggestions', '💡'),
+        createItem('/history', 'history', '↶'),
+        createItem('/postponed-tasks', 'postponedTasks', '⏳')
+    ]),
 
-        items: [
-            {
-                path: '/routines',
-                label: 'nav.routines',
-                icon: '↻'
-            },
-            {
-                path: '/automations',
-                label: 'nav.automations',
-                icon: '⚡'
-            }
-        ]
-    },
 
-    {
-        title: 'pillars.create.title',
+    /* FINANCES */
 
-        items: [
-            {
-                path: '/notes',
-                label: 'nav.notes',
-                icon: '✎'
-            },
-            {
-                path: '/pages',
-                label: 'nav.pages',
-                icon: '▤'
-            },
-            {
-                path: '/books',
-                label: 'nav.books',
-                icon: '▥'
-            },
-            {
-                path: '/templates',
-                label: 'nav.templates',
-                icon: '▧'
-            }
-        ]
-    },
+    createGroup('nav.groups.finances', [
+        createItem('/finances', 'finances', '$'),
+        createItem('/finances/income', 'income', '↗'),
+        createItem('/finances/expenses', 'expenses', '↘'),
+        createItem('/finances/add-expense', 'addExpense', '＋'),
+        createItem('/finances/add-income', 'addIncome', '＋'),
+        createItem('/finances/budgets', 'budgets', '📊'),
+        createItem('/finances/savings', 'savings', '💰'),
+        createItem('/finances/debts', 'debts', '▤'),
+        createItem('/finances/projects', 'financialProjects', '◎'),
+        createItem('/finances/transactions', 'transactions', '⇄')
+    ]),
 
-    {
-        title: 'pillars.publish.title',
 
-        items: [
-            {
-                path: '/marketplace',
-                label: 'nav.marketplace',
-                icon: '◇'
-            },
-            {
-                path: '/publications',
-                label: 'nav.publications',
-                icon: '↗'
-            }
-        ]
-    },
+    /* SMART KITCHEN */
 
-    {
-        title: 'pillars.print.title',
+    createGroup('nav.groups.kitchen', [
+        createItem('/kitchen', 'kitchen', '🍽'),
+        createItem('/kitchen/fridge', 'fridge', '🧊'),
+        createItem('/kitchen/freezer', 'freezer', '❄'),
+        createItem('/kitchen/pantry', 'pantry', '▣'),
+        createItem('/kitchen/groceries', 'groceries', '🛒'),
+        createItem('/kitchen/recipes', 'recipes', '🍳'),
+        createItem('/kitchen/cookbook', 'cookbook', '📖'),
+        createItem('/kitchen/meal-planner', 'mealPlanner', '▦'),
+        createItem('/kitchen/nutrition', 'nutrition', '🥗')
+    ]),
 
-        items: [
-            {
-                path: '/print',
-                label: 'nav.print',
-                icon: '▤'
-            }
-        ]
-    },
 
-    {
-        title: null,
+    /* HOME MANAGEMENT */
 
-        items: [
-            {
-                path: '/profile',
-                label: 'nav.profile',
-                icon: '◉'
-            },
-            {
-                path: '/settings',
-                label: 'nav.settings',
-                icon: '⚙'
-            }
-        ]
-    }
+    createGroup('nav.groups.house', [
+        createItem('/house', 'house', '🏠'),
+        createItem('/house/designer', 'houseDesigner', '◇'),
+        createItem('/house/rooms', 'rooms', '▦'),
+        createItem('/house/furniture', 'furniture', '🛋'),
+        createItem('/house/inventory', 'houseInventory', '▣'),
+        createItem('/house/maintenance', 'houseMaintenance', '🔧'),
+        createItem('/house/seasonal-cleaning', 'seasonalCleaning', '🧹')
+    ]),
 
-];
+
+    /* ANIMALS */
+
+    createGroup('nav.groups.animals', [
+        createItem('/animals', 'animals', '🐾'),
+        createItem('/animals/profiles', 'animalProfiles', '▤'),
+        createItem('/animals/tasks', 'animalTasks', '☑'),
+        createItem('/animals/food', 'animalFood', '🥣'),
+        createItem('/animals/supplies', 'animalSupplies', '▣'),
+        createItem('/animals/health', 'animalHealth', '♡'),
+        createItem('/animals/shopping', 'animalShopping', '🛒'),
+        createItem('/animals/companions', 'companions', '🐕')
+    ]),
+
+
+    /* FAMILY */
+
+    createGroup('nav.groups.family', [
+        createItem('/family', 'family', '👪'),
+        createItem('/family/members', 'familyMembers', '♟'),
+        createItem('/family/invite', 'inviteMember', '＋'),
+        createItem('/family/children', 'childProfiles', '👶'),
+        createItem('/family/tasks', 'familyTasks', '☑'),
+        createItem('/family/calendar', 'familyCalendar', '▦'),
+        createItem('/family/planner', 'familyPlanner', '▤')
+    ]),
+
+
+    /* PERSONAL WELL-BEING */
+
+    createGroup('nav.groups.wellbeing', [
+        createItem('/wellbeing', 'wellbeing', '♡'),
+        createItem('/wellbeing/energy', 'energy', '⚡'),
+        createItem('/wellbeing/sleep', 'sleep', '☾'),
+        createItem('/wellbeing/hydration', 'hydration', '💧'),
+        createItem('/wellbeing/activity', 'activity', '🏃'),
+        createItem('/wellbeing/rest', 'rest', '☕'),
+        createItem('/wellbeing/health', 'healthTracking', '＋'),
+        createItem('/wellbeing/devices', 'connectedDevices', '⌚')
+    ]),
+
+
+    /* VEHICLES */
+
+    createGroup('nav.groups.vehicles', [
+        createItem('/vehicles', 'vehicles', '🚗'),
+        createItem('/vehicles/profiles', 'vehicleProfiles', '▤'),
+        createItem('/vehicles/maintenance', 'vehicleMaintenance', '🔧'),
+        createItem('/vehicles/repairs', 'vehicleRepairs', '⚙'),
+        createItem('/vehicles/expenses', 'vehicleExpenses', '$'),
+        createItem('/vehicles/history', 'vehicleHistory', '↶')
+    ]),
+
+
+    /* DOCUMENTS */
+
+    createGroup('nav.groups.documents', [
+        createItem('/documents', 'documents', '📁'),
+        createItem('/notes', 'notes', '✎'),
+        createItem('/pages', 'pages', '▤'),
+        createItem('/books', 'books', '▥'),
+        createItem('/documents/digital-books', 'digitalBooks', '📖'),
+        createItem('/documents/sheets', 'sheets', '▤'),
+        createItem('/documents/files', 'files', '📎'),
+        createItem('/templates', 'templates', '▧'),
+        createItem('/documents/printable', 'printableDocuments', '▤')
+    ]),
+
+
+    /* PUBLICATION */
+
+    createGroup('nav.groups.publish', [
+        createItem('/marketplace', 'marketplace', '◇'),
+        createItem('/publications', 'publications', '↗')
+    ]),
+
+
+    /* PRINTING */
+
+    createGroup('nav.groups.print', [
+        createItem('/print', 'print', '🖨')
+    ]),
+
+
+    /* ACCOUNT */
+
+    createGroup('nav.groups.account', [
+        createItem('/profile', 'profile', '◉'),
+        createItem('/settings', 'settings', '⚙')
+    ])
+
+]);
 
 
 /* =============================================
@@ -233,7 +277,6 @@ function createElement(
     className = '',
     content = ''
 ) {
-
     const element = document.createElement(tag);
 
     if (className) {
@@ -245,7 +288,37 @@ function createElement(
     }
 
     return element;
+}
 
+
+/* =============================================
+   CREATE DECORATIVE ICON
+   ============================================= */
+
+function createIcon(className, content) {
+    const icon = createElement(
+        'span',
+        className,
+        content
+    );
+
+    icon.setAttribute('aria-hidden', 'true');
+
+    return icon;
+}
+
+
+/* =============================================
+   PRIVATE NAVIGATION ACCESS
+   ============================================= */
+
+function canRenderPrivateNavigation() {
+    const session = getSessionState();
+
+    return Boolean(
+        session.authenticated &&
+        !session.recoveryMode
+    );
 }
 
 
@@ -254,22 +327,32 @@ function createElement(
    ============================================= */
 
 function createNavigationItem(item) {
+    const registered = hasRoute(item.path);
 
-    const link = createElement(
-        'a',
+    const element = createElement(
+        registered ? 'a' : 'button',
         'navigation-item'
     );
 
-    link.href = `#${item.path}`;
-    link.dataset.route = item.path;
+    if (registered) {
+        element.href = `#${item.path}`;
+        element.dataset.route = item.path;
+    } else {
+        element.type = 'button';
+        element.disabled = true;
 
-    const icon = createElement(
-        'span',
+        element.setAttribute(
+            'aria-disabled',
+            'true'
+        );
+
+        element.title = t('common.comingSoon');
+    }
+
+    const icon = createIcon(
         'navigation-icon',
         item.icon
     );
-
-    icon.setAttribute('aria-hidden', 'true');
 
     const label = createElement(
         'span',
@@ -277,10 +360,9 @@ function createNavigationItem(item) {
         t(item.label)
     );
 
-    link.append(icon, label);
+    element.append(icon, label);
 
-    return link;
-
+    return element;
 }
 
 
@@ -289,34 +371,28 @@ function createNavigationItem(item) {
    ============================================= */
 
 function createNavigationGroup(group) {
-
     const section = createElement(
         'section',
         'navigation-group'
     );
 
     if (group.title) {
-
-        const title = createElement(
-            'h2',
-            'navigation-label',
-            t(group.title)
+        section.append(
+            createElement(
+                'h2',
+                'navigation-label',
+                t(group.title)
+            )
         );
-
-        section.append(title);
-
     }
 
     group.items.forEach(item => {
-
         section.append(
             createNavigationItem(item)
         );
-
     });
 
     return section;
-
 }
 
 
@@ -325,7 +401,6 @@ function createNavigationGroup(group) {
    ============================================= */
 
 function createBrand() {
-
     const brand = createElement(
         'a',
         'sidebar-brand'
@@ -339,28 +414,21 @@ function createBrand() {
         BRANDING.name
     );
 
-    /* Official Structura Life logo */
-
     const logo = createElement(
         'img',
         'brand-logo sidebar-brand-logo'
     );
 
     logo.src = BRANDING.icon;
-
     logo.alt = '';
-
     logo.width = 40;
     logo.height = 40;
-
     logo.draggable = false;
 
     logo.setAttribute(
         'aria-hidden',
         'true'
     );
-
-    /* Brand name */
 
     const name = createElement(
         'span',
@@ -385,13 +453,9 @@ function createBrand() {
         life
     );
 
-    brand.append(
-        logo,
-        name
-    );
+    brand.append(logo, name);
 
     return brand;
-
 }
 
 
@@ -400,9 +464,7 @@ function createBrand() {
    ============================================= */
 
 function createWorkspaceInformation() {
-
     const context = getUserContext();
-
     const workspace = context.activeWorkspace;
 
     const container = createElement(
@@ -410,13 +472,10 @@ function createWorkspaceInformation() {
         'workspace-selector'
     );
 
-    const icon = createElement(
-        'span',
+    const icon = createIcon(
         'workspace-icon',
         workspace?.icon ?? '🏠'
     );
-
-    icon.setAttribute('aria-hidden', 'true');
 
     const name = createElement(
         'span',
@@ -428,7 +487,6 @@ function createWorkspaceInformation() {
     container.append(icon, name);
 
     return container;
-
 }
 
 
@@ -437,7 +495,6 @@ function createWorkspaceInformation() {
    ============================================= */
 
 function createLogoutButton() {
-
     const button = createElement(
         'button',
         'navigation-item sidebar-logout'
@@ -446,13 +503,10 @@ function createLogoutButton() {
     button.type = 'button';
     button.disabled = signingOut;
 
-    const icon = createElement(
-        'span',
+    const icon = createIcon(
         'navigation-icon',
         '↪'
     );
-
-    icon.setAttribute('aria-hidden', 'true');
 
     const label = createElement(
         'span',
@@ -468,7 +522,6 @@ function createLogoutButton() {
     );
 
     return button;
-
 }
 
 
@@ -477,7 +530,6 @@ function createLogoutButton() {
    ============================================= */
 
 async function handleLogout() {
-
     if (signingOut) {
         return;
     }
@@ -487,13 +539,11 @@ async function handleLogout() {
     renderSidebar();
 
     try {
-
         await signOut();
 
         clearNotifications();
 
     } catch (error) {
-
         console.error(
             '[Structura Life] Logout failed:',
             error
@@ -504,13 +554,10 @@ async function handleLogout() {
         );
 
     } finally {
-
         signingOut = false;
 
         renderSidebar();
-
     }
-
 }
 
 
@@ -519,23 +566,21 @@ async function handleLogout() {
    ============================================= */
 
 export function renderSidebar() {
-
     if (!sidebar) {
         return;
     }
 
-    const session = getSessionState();
-
-    if (
-        !session.authenticated ||
-        session.recoveryMode
-    ) {
-
+    if (!canRenderPrivateNavigation()) {
         sidebar.replaceChildren();
-
         return;
-
     }
+
+    const previousNavigation = sidebar.querySelector(
+        '.sidebar-navigation'
+    );
+
+    const previousScroll =
+        previousNavigation?.scrollTop ?? 0;
 
     const header = createElement(
         'div',
@@ -557,11 +602,9 @@ export function renderSidebar() {
     );
 
     NAVIGATION_GROUPS.forEach(group => {
-
         navigation.append(
             createNavigationGroup(group)
         );
-
     });
 
     const footer = createElement(
@@ -580,8 +623,9 @@ export function renderSidebar() {
         footer
     );
 
-    updateActiveNavigation();
+    navigation.scrollTop = previousScroll;
 
+    updateActiveNavigation();
 }
 
 
@@ -590,7 +634,6 @@ export function renderSidebar() {
    ============================================= */
 
 export function updateActiveNavigation() {
-
     if (!sidebar) {
         return;
     }
@@ -600,7 +643,6 @@ export function updateActiveNavigation() {
     sidebar.querySelectorAll(
         '[data-route]'
     ).forEach(element => {
-
         const active =
             element.dataset.route === currentPath;
 
@@ -610,22 +652,16 @@ export function updateActiveNavigation() {
         );
 
         if (active) {
-
             element.setAttribute(
                 'aria-current',
                 'page'
             );
-
         } else {
-
             element.removeAttribute(
                 'aria-current'
             );
-
         }
-
     });
-
 }
 
 
@@ -634,7 +670,6 @@ export function updateActiveNavigation() {
    ============================================= */
 
 export function setMobileMenuOpen(open) {
-
     mobileMenuOpen = Boolean(open);
 
     document.documentElement.classList.toggle(
@@ -658,17 +693,41 @@ export function setMobileMenuOpen(open) {
         String(mobileMenuOpen)
     );
 
-    return mobileMenuOpen;
+    button?.setAttribute(
+        'aria-label',
+        t(
+            mobileMenuOpen
+                ? 'accessibility.closeMenu'
+                : 'accessibility.openMenu'
+        )
+    );
 
+    return mobileMenuOpen;
 }
 
 
 export function toggleMobileMenu() {
-
     return setMobileMenuOpen(
         !mobileMenuOpen
     );
+}
 
+
+/* =============================================
+   MOBILE KEYBOARD ACCESSIBILITY
+   ============================================= */
+
+function handleKeyboardNavigation(event) {
+    if (
+        event.key === 'Escape' &&
+        mobileMenuOpen
+    ) {
+        setMobileMenuOpen(false);
+
+        document.getElementById(
+            'mobile-menu-toggle'
+        )?.focus();
+    }
 }
 
 
@@ -677,7 +736,6 @@ export function toggleMobileMenu() {
    ============================================= */
 
 function createLanguageSelector() {
-
     const selector = createElement(
         'select',
         'header-language-selector'
@@ -693,9 +751,7 @@ function createLanguageSelector() {
     [
         ['fr', 'FR'],
         ['en', 'EN']
-
     ].forEach(([value, label]) => {
-
         const option = createElement(
             'option',
             '',
@@ -705,7 +761,6 @@ function createLanguageSelector() {
         option.value = value;
 
         selector.append(option);
-
     });
 
     selector.value = getLanguage();
@@ -713,14 +768,11 @@ function createLanguageSelector() {
     selector.addEventListener(
         'change',
         event => {
-
             setLanguage(event.target.value);
-
         }
     );
 
     return selector;
-
 }
 
 
@@ -729,7 +781,6 @@ function createLanguageSelector() {
    ============================================= */
 
 function createProfileButton() {
-
     const context = getUserContext();
 
     const button = createElement(
@@ -738,18 +789,16 @@ function createProfileButton() {
     );
 
     button.type = 'button';
-
     button.dataset.route = '/profile';
 
-    const avatar = createElement(
-        'span',
-        'profile-avatar',
-        getProfileInitials(context.profile)
+    button.setAttribute(
+        'aria-label',
+        t('accessibility.profile')
     );
 
-    avatar.setAttribute(
-        'aria-hidden',
-        'true'
+    const avatar = createIcon(
+        'profile-avatar',
+        getProfileInitials(context.profile)
     );
 
     const name = createElement(
@@ -762,7 +811,77 @@ function createProfileButton() {
     button.append(avatar, name);
 
     return button;
+}
 
+
+/* =============================================
+   CREATE MOBILE MENU BUTTON
+   ============================================= */
+
+function createMobileMenuButton() {
+    const button = createElement(
+        'button',
+        'button button-icon mobile-menu-toggle',
+        '☰'
+    );
+
+    button.id = 'mobile-menu-toggle';
+    button.type = 'button';
+
+    button.setAttribute(
+        'aria-label',
+        t(
+            mobileMenuOpen
+                ? 'accessibility.closeMenu'
+                : 'accessibility.openMenu'
+        )
+    );
+
+    button.setAttribute(
+        'aria-controls',
+        'app-sidebar'
+    );
+
+    button.setAttribute(
+        'aria-expanded',
+        String(mobileMenuOpen)
+    );
+
+    button.addEventListener(
+        'click',
+        toggleMobileMenu
+    );
+
+    return button;
+}
+
+
+/* =============================================
+   CREATE THEME BUTTON
+   ============================================= */
+
+function createThemeButton() {
+    const button = createElement(
+        'button',
+        'button button-icon',
+        '◐'
+    );
+
+    button.type = 'button';
+
+    button.setAttribute(
+        'aria-label',
+        t('accessibility.toggleTheme')
+    );
+
+    button.title = t('settings.theme');
+
+    button.addEventListener(
+        'click',
+        toggleTheme
+    );
+
+    return button;
 }
 
 
@@ -771,22 +890,13 @@ function createProfileButton() {
    ============================================= */
 
 export function renderAppHeader() {
-
     if (!appHeader) {
         return;
     }
 
-    const session = getSessionState();
-
-    if (
-        !session.authenticated ||
-        session.recoveryMode
-    ) {
-
+    if (!canRenderPrivateNavigation()) {
         appHeader.replaceChildren();
-
         return;
-
     }
 
     const route = getCurrentRoute();
@@ -794,36 +904,6 @@ export function renderAppHeader() {
     const left = createElement(
         'div',
         'app-header-left'
-    );
-
-    const menuButton = createElement(
-        'button',
-        'button button-icon mobile-menu-toggle',
-        '☰'
-    );
-
-    menuButton.id = 'mobile-menu-toggle';
-
-    menuButton.type = 'button';
-
-    menuButton.setAttribute(
-        'aria-label',
-        t('nav.workspace')
-    );
-
-    menuButton.setAttribute(
-        'aria-controls',
-        'app-sidebar'
-    );
-
-    menuButton.setAttribute(
-        'aria-expanded',
-        String(mobileMenuOpen)
-    );
-
-    menuButton.addEventListener(
-        'click',
-        toggleMobileMenu
     );
 
     const title = createElement(
@@ -835,7 +915,7 @@ export function renderAppHeader() {
     );
 
     left.append(
-        menuButton,
+        createMobileMenuButton(),
         title
     );
 
@@ -844,27 +924,9 @@ export function renderAppHeader() {
         'app-header-right'
     );
 
-    const themeButton = createElement(
-        'button',
-        'button button-icon',
-        '◐'
-    );
-
-    themeButton.type = 'button';
-
-    themeButton.setAttribute(
-        'aria-label',
-        t('settings.theme')
-    );
-
-    themeButton.addEventListener(
-        'click',
-        toggleTheme
-    );
-
     actions.append(
         createLanguageSelector(),
-        themeButton,
+        createThemeButton(),
         createProfileButton()
     );
 
@@ -872,8 +934,17 @@ export function renderAppHeader() {
         left,
         actions
     );
-
 }
+
+
+/* =============================================
+   SMART COMPANION
+
+   Reserved for a future floating component.
+
+   The companion is intentionally excluded
+   from the sidebar and route navigation.
+   ============================================= */
 
 
 /* =============================================
@@ -881,8 +952,10 @@ export function renderAppHeader() {
    ============================================= */
 
 function handlePublicClick(event) {
-
-    if (!(event.target instanceof Element)) {
+    if (
+        event.defaultPrevented ||
+        !(event.target instanceof Element)
+    ) {
         return;
     }
 
@@ -910,33 +983,28 @@ function handlePublicClick(event) {
     }
 
     if (button.id === 'theme-toggle') {
-
         event.preventDefault();
 
         toggleTheme();
 
         return;
-
     }
 
     const action = button.dataset.action;
 
     if (action === 'login') {
-
         event.preventDefault();
 
         navigate('/login');
 
+        return;
     }
 
     if (action === 'register') {
-
         event.preventDefault();
 
         navigate('/register');
-
     }
-
 }
 
 
@@ -945,17 +1013,13 @@ function handlePublicClick(event) {
    ============================================= */
 
 function enablePublicNavigation() {
-
     document.querySelectorAll(
         '#public-header [data-action="login"], ' +
         '#public-header [data-action="register"], ' +
         '#public-app [data-action="register"]'
     ).forEach(button => {
-
         button.disabled = false;
-
     });
-
 }
 
 
@@ -964,13 +1028,11 @@ function enablePublicNavigation() {
    ============================================= */
 
 function handleRouteChange() {
-
     setMobileMenuOpen(false);
 
     updateActiveNavigation();
 
     renderAppHeader();
-
 }
 
 
@@ -979,11 +1041,9 @@ function handleRouteChange() {
    ============================================= */
 
 function handleContextChange() {
-
     renderSidebar();
 
     renderAppHeader();
-
 }
 
 
@@ -992,7 +1052,6 @@ function handleContextChange() {
    ============================================= */
 
 function handleSessionChange(state) {
-
     if (!state.initialized || state.loading) {
         return;
     }
@@ -1001,7 +1060,6 @@ function handleSessionChange(state) {
         !state.authenticated ||
         state.recoveryMode
     ) {
-
         setMobileMenuOpen(false);
 
         sidebar?.replaceChildren();
@@ -1011,13 +1069,11 @@ function handleSessionChange(state) {
         clearNotifications();
 
         return;
-
     }
 
     renderSidebar();
 
     renderAppHeader();
-
 }
 
 
@@ -1026,11 +1082,9 @@ function handleSessionChange(state) {
    ============================================= */
 
 function handleLanguageChange() {
-
     renderSidebar();
 
     renderAppHeader();
-
 }
 
 
@@ -1039,7 +1093,6 @@ function handleLanguageChange() {
    ============================================= */
 
 export function initializeNavigation() {
-
     if (initialized) {
         return;
     }
@@ -1053,11 +1106,9 @@ export function initializeNavigation() {
     );
 
     if (!sidebar || !appHeader) {
-
         throw new Error(
             'MISSING_NAVIGATION_CONTAINERS'
         );
-
     }
 
     initialized = true;
@@ -1067,24 +1118,23 @@ export function initializeNavigation() {
         handlePublicClick
     );
 
+    document.addEventListener(
+        'keydown',
+        handleKeyboardNavigation
+    );
+
     enablePublicNavigation();
 
     subscriptions.push(
-
         subscribeToRouter(handleRouteChange),
-
         subscribeToSession(handleSessionChange),
-
         subscribeToUserContext(handleContextChange),
-
         subscribeToLanguage(handleLanguageChange)
-
     );
 
     renderSidebar();
 
     renderAppHeader();
-
 }
 
 
@@ -1093,14 +1143,22 @@ export function initializeNavigation() {
    ============================================= */
 
 export function destroyNavigation() {
-
     subscriptions.splice(0).forEach(
-        unsubscribe => unsubscribe()
+        unsubscribe => {
+            if (typeof unsubscribe === 'function') {
+                unsubscribe();
+            }
+        }
     );
 
     document.removeEventListener(
         'click',
         handlePublicClick
+    );
+
+    document.removeEventListener(
+        'keydown',
+        handleKeyboardNavigation
     );
 
     setMobileMenuOpen(false);
@@ -1113,5 +1171,4 @@ export function destroyNavigation() {
     appHeader = null;
 
     initialized = false;
-
 }
