@@ -22,7 +22,7 @@ let unsubscribeSession = null;
 
 
 /* =============================================
-   DEFAULT ROUTES
+   ROUTER CONFIGURATION
    ============================================= */
 
 const ROUTER_CONFIG = Object.freeze({
@@ -40,7 +40,8 @@ const ROUTER_CONFIG = Object.freeze({
 function normalizePath(path) {
     let normalized = String(path ?? '')
         .trim()
-        .replace(/^#/, '');
+        .replace(/^#/, '')
+        .split('?')[0];
 
     if (!normalized.startsWith('/')) {
         normalized = '/' + normalized;
@@ -70,9 +71,7 @@ function readLocation() {
         return ROUTER_CONFIG.publicHome;
     }
 
-    return normalizePath(
-        hash.slice(1).split('?')[0]
-    );
+    return normalizePath(hash.slice(1));
 }
 
 
@@ -101,6 +100,21 @@ export function registerRoute(path, options = {}) {
     routes.set(normalizedPath, route);
 
     return route;
+}
+
+
+/* =============================================
+   PRIVATE ROUTE REGISTRATION HELPER
+   ============================================= */
+
+function registerPrivateRoutes(definitions, module = null) {
+    definitions.forEach(([path, title]) => {
+        registerRoute(path, {
+            title,
+            requiresAuth: true,
+            module
+        });
+    });
 }
 
 
@@ -135,113 +149,218 @@ registerRoute('/reset-password', {
 
 
 /* =============================================
-   PRIVATE ROUTES
+   DASHBOARD
    ============================================= */
 
-registerRoute('/dashboard', {
-    title: 'dashboard',
-    requiresAuth: true
-});
+registerPrivateRoutes([
+    ['/dashboard', 'dashboard']
+]);
 
-registerRoute('/today', {
-    title: 'today',
-    requiresAuth: true,
-    module: 'organize'
-});
 
-registerRoute('/calendar', {
-    title: 'calendar',
-    requiresAuth: true,
-    module: 'organize'
-});
+/* =============================================
+   ORGANIZATION
+   ============================================= */
 
-registerRoute('/tasks', {
-    title: 'tasks',
-    requiresAuth: true,
-    module: 'organize'
-});
+registerPrivateRoutes([
+    ['/today', 'today'],
+    ['/calendar', 'calendar'],
+    ['/tasks', 'tasks'],
+    ['/projects', 'projects'],
+    ['/inventories', 'inventories'],
+    ['/finances', 'finances']
+], 'organize');
 
-registerRoute('/routines', {
-    title: 'routines',
-    requiresAuth: true,
-    module: 'automate'
-});
 
-registerRoute('/automations', {
-    title: 'automations',
-    requiresAuth: true,
-    module: 'automate'
-});
+/* =============================================
+   AUTOMATION
+   ============================================= */
 
-registerRoute('/projects', {
-    title: 'projects',
-    requiresAuth: true,
-    module: 'organize'
-});
+registerPrivateRoutes([
+    ['/routines', 'routines'],
+    ['/automations', 'automations'],
+    ['/planner', 'planner'],
+    ['/habits', 'habits'],
+    ['/resources', 'resources'],
+    ['/availability', 'availability'],
+    ['/constraints', 'constraints'],
+    ['/priorities', 'priorities'],
+    ['/preferences', 'preferences'],
+    ['/suggestions', 'suggestions'],
+    ['/history', 'history'],
+    ['/postponed-tasks', 'postponedTasks']
+], 'automate');
 
-registerRoute('/finances', {
-    title: 'finances',
-    requiresAuth: true,
-    module: 'organize'
-});
 
-registerRoute('/inventories', {
-    title: 'inventories',
-    requiresAuth: true,
-    module: 'organize'
-});
+/* =============================================
+   FINANCES
+   ============================================= */
 
-registerRoute('/notes', {
-    title: 'notes',
-    requiresAuth: true,
-    module: 'create'
-});
+registerPrivateRoutes([
+    ['/finances/income', 'income'],
+    ['/finances/expenses', 'expenses'],
+    ['/finances/add-expense', 'addExpense'],
+    ['/finances/add-income', 'addIncome'],
+    ['/finances/budgets', 'budgets'],
+    ['/finances/savings', 'savings'],
+    ['/finances/debts', 'debts'],
+    ['/finances/projects', 'financialProjects'],
+    ['/finances/transactions', 'transactions']
+], 'finances');
 
-registerRoute('/pages', {
-    title: 'pages',
-    requiresAuth: true,
-    module: 'create'
-});
 
-registerRoute('/books', {
-    title: 'books',
-    requiresAuth: true,
-    module: 'create'
-});
+/* =============================================
+   SMART KITCHEN
+   ============================================= */
 
-registerRoute('/templates', {
-    title: 'templates',
-    requiresAuth: true,
-    module: 'create'
-});
+registerPrivateRoutes([
+    ['/kitchen', 'kitchen'],
+    ['/kitchen/fridge', 'fridge'],
+    ['/kitchen/freezer', 'freezer'],
+    ['/kitchen/pantry', 'pantry'],
+    ['/kitchen/groceries', 'groceries'],
+    ['/kitchen/recipes', 'recipes'],
+    ['/kitchen/cookbook', 'cookbook'],
+    ['/kitchen/meal-planner', 'mealPlanner'],
+    ['/kitchen/nutrition', 'nutrition']
+], 'kitchen');
 
-registerRoute('/marketplace', {
-    title: 'marketplace',
-    requiresAuth: true,
-    module: 'publish'
-});
 
-registerRoute('/publications', {
-    title: 'publications',
-    requiresAuth: true,
-    module: 'publish'
-});
+/* =============================================
+   HOME MANAGEMENT
+   ============================================= */
 
-registerRoute('/print', {
-    title: 'print',
-    requiresAuth: true,
-    module: 'print'
-});
+registerPrivateRoutes([
+    ['/house', 'house'],
+    ['/house/designer', 'houseDesigner'],
+    ['/house/rooms', 'rooms'],
+    ['/house/furniture', 'furniture'],
+    ['/house/inventory', 'houseInventory'],
+    ['/house/maintenance', 'houseMaintenance'],
+    ['/house/seasonal-cleaning', 'seasonalCleaning']
+], 'house');
 
-registerRoute('/profile', {
-    title: 'profile',
-    requiresAuth: true
-});
 
-registerRoute('/settings', {
-    title: 'settings',
-    requiresAuth: true
-});
+/* =============================================
+   ANIMAL MANAGEMENT
+   ============================================= */
+
+registerPrivateRoutes([
+    ['/animals', 'animals'],
+    ['/animals/profiles', 'animalProfiles'],
+    ['/animals/tasks', 'animalTasks'],
+    ['/animals/food', 'animalFood'],
+    ['/animals/supplies', 'animalSupplies'],
+    ['/animals/health', 'animalHealth'],
+    ['/animals/shopping', 'animalShopping'],
+    ['/animals/companions', 'companions']
+], 'animals');
+
+
+/* =============================================
+   FAMILY MANAGEMENT
+   ============================================= */
+
+registerPrivateRoutes([
+    ['/family', 'family'],
+    ['/family/members', 'familyMembers'],
+    ['/family/invite', 'inviteMember'],
+    ['/family/children', 'childProfiles'],
+    ['/family/tasks', 'familyTasks'],
+    ['/family/calendar', 'familyCalendar'],
+    ['/family/planner', 'familyPlanner']
+], 'family');
+
+
+/* =============================================
+   PERSONAL WELL-BEING
+   ============================================= */
+
+registerPrivateRoutes([
+    ['/wellbeing', 'wellbeing'],
+    ['/wellbeing/energy', 'energy'],
+    ['/wellbeing/sleep', 'sleep'],
+    ['/wellbeing/hydration', 'hydration'],
+    ['/wellbeing/activity', 'activity'],
+    ['/wellbeing/rest', 'rest'],
+    ['/wellbeing/health', 'healthTracking'],
+    ['/wellbeing/devices', 'connectedDevices']
+], 'wellbeing');
+
+
+/* =============================================
+   VEHICLE MANAGEMENT
+   ============================================= */
+
+registerPrivateRoutes([
+    ['/vehicles', 'vehicles'],
+    ['/vehicles/profiles', 'vehicleProfiles'],
+    ['/vehicles/maintenance', 'vehicleMaintenance'],
+    ['/vehicles/repairs', 'vehicleRepairs'],
+    ['/vehicles/expenses', 'vehicleExpenses'],
+    ['/vehicles/history', 'vehicleHistory']
+], 'vehicles');
+
+
+/* =============================================
+   CREATION
+   ============================================= */
+
+registerPrivateRoutes([
+    ['/notes', 'notes'],
+    ['/pages', 'pages'],
+    ['/books', 'books'],
+    ['/templates', 'templates']
+], 'create');
+
+
+/* =============================================
+   DOCUMENT MANAGEMENT
+   ============================================= */
+
+registerPrivateRoutes([
+    ['/documents', 'documents'],
+    ['/documents/digital-books', 'digitalBooks'],
+    ['/documents/sheets', 'sheets'],
+    ['/documents/files', 'files'],
+    ['/documents/printable', 'printableDocuments']
+], 'documents');
+
+
+/* =============================================
+   PUBLICATION
+   ============================================= */
+
+registerPrivateRoutes([
+    ['/marketplace', 'marketplace'],
+    ['/publications', 'publications']
+], 'publish');
+
+
+/* =============================================
+   PRINTING
+   ============================================= */
+
+registerPrivateRoutes([
+    ['/print', 'print']
+], 'print');
+
+
+/* =============================================
+   ACCOUNT
+   ============================================= */
+
+registerPrivateRoutes([
+    ['/profile', 'profile'],
+    ['/settings', 'settings']
+]);
+
+
+/* =============================================
+   SMART COMPANION
+
+   The smart companion will be a floating
+   interface rather than a sidebar route.
+   ============================================= */
 
 
 /* =============================================
@@ -255,6 +374,8 @@ function resolveRoute(path) {
         return null;
     }
 
+    // Password recovery always takes priority.
+
     if (state.recoveryMode && state.authenticated) {
         return routes.get(ROUTER_CONFIG.recovery);
     }
@@ -262,6 +383,8 @@ function resolveRoute(path) {
     const requestedRoute = routes.get(
         normalizePath(path)
     );
+
+    // Unknown routes return to the appropriate home.
 
     if (!requestedRoute) {
         return routes.get(
@@ -271,12 +394,17 @@ function resolveRoute(path) {
         );
     }
 
+    // Private routes require authentication.
+
     if (
         requestedRoute.requiresAuth &&
         !state.authenticated
     ) {
         return routes.get(ROUTER_CONFIG.login);
     }
+
+    // Password recovery requires an active
+    // recovery session.
 
     if (
         requestedRoute.path === ROUTER_CONFIG.recovery &&
@@ -285,13 +413,13 @@ function resolveRoute(path) {
         return routes.get(ROUTER_CONFIG.privateHome);
     }
 
+    // Authenticated users cannot access guest-only pages.
+
     if (
         requestedRoute.guestOnly &&
         state.authenticated
     ) {
-        return routes.get(
-            ROUTER_CONFIG.privateHome
-        );
+        return routes.get(ROUTER_CONFIG.privateHome);
     }
 
     return requestedRoute;
@@ -342,6 +470,8 @@ function applyRoute() {
         );
     }
 
+    // Avoid rendering the same route repeatedly.
+
     if (previousRoute?.path !== route.path) {
         notifyListeners(route, previousRoute);
     }
@@ -356,7 +486,6 @@ function applyRoute() {
 
 export function navigate(path, options = {}) {
     const normalizedPath = normalizePath(path);
-
     const route = resolveRoute(normalizedPath);
 
     if (!route) {
